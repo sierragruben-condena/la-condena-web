@@ -16,7 +16,7 @@ a { color:inherit; }
 .nombre-menu { display:flex; align-items:center; flex:0 0 auto; text-decoration:none; line-height:0; }
 .nombre-menu img { display:block; width:auto; height:64px; max-width:100%; object-fit:contain; }
 nav { display:flex; flex-wrap:wrap; gap:30px; }
-nav a { color:var(--crema); text-decoration:none; font-size:14px; letter-spacing:1px; transition:opacity .25s; }
+nav a { color:var(--crema); text-decoration:none; font-size:19px; font-weight: 900; letter-spacing:1.3px; transition:opacity .25s; }
 nav a:hover { opacity:.65; }
 .portada { position:relative; width:100%; overflow:hidden; background:var(--verde); }
 .portada-imagen { display:block; width:100%; height:auto; }
@@ -164,4 +164,143 @@ footer { padding:32px 20px; text-align:center; font-family:Arial,sans-serif; fon
     font-size: 9px;
     letter-spacing: 1px;
   }
+}
+
+
+/* NUEVO DISEÑO DE COMPRA */
+
+/* IMAGEN DE COMPRA: MÁS GRANDE Y CENTRADA */
+.comprar-escaparate {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 1000px;
+    margin: 35px auto 0;
+    justify-self: center;
+}
+
+.comprar-escaparate img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.comprar-opciones {
+    width: 100%;
+    max-width: 850px;
+    margin: 35px auto 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+.comprar-tarjeta {
+    background: var(--crema);
+    color: var(--verde);
+    padding: 30px 24px;
+    text-align: center;
+    border-radius: 4px;
+    box-shadow: var(--sombra);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.comprar-tarjeta-destacada {
+    border: 2px solid var(--verde-medio);
+}
+
+.comprar-tarjeta h3 {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 0 0 10px;
+}
+
+.comprar-formato {
+    font-size: 15px;
+    margin: 0 0 12px;
+}
+
+.comprar-precio {
+    font-size: 38px;
+    font-weight: 800;
+    margin: 5px 0;
+    line-height: 1.1;
+}
+
+.comprar-iva {
+    font-size: 13px;
+    margin: 5px 0 20px;
+}
+
+.boton-compra {
+    width: 100%;
+    max-width: 310px;
+    min-height: 58px;
+    padding: 16px 20px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-align: center;
+    background: var(--verde);
+    color: var(--crema);
+    border: 2px solid var(--verde);
+}
+
+.boton-compra:hover {
+    background: var(--verde-medio);
+    color: var(--crema);
+}
+
+.comprar-recomendado {
+    margin-top: 15px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.comprar-envios {
+    margin: 25px auto 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.6;
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 700px) {
+    .comprar-escaparate {
+        margin: 25px auto;
+    }
+
+    .comprar-opciones {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        gap: 18px;
+        margin-top: 25px;
+    }
+
+    .comprar-tarjeta {
+        padding: 25px 18px;
+    }
+
+    .comprar-precio {
+        font-size: 34px;
+    }
+
+    .boton-compra {
+        max-width: 100%;
+    }
+
+    .comprar-envios {
+        font-size: 10px;
+        padding: 0 12px;
+    }
 }
