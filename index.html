@@ -396,7 +396,7 @@ footer .links a{min-height:44px;display:inline-flex;align-items:center}
     <a class="wm" href="#inicio" aria-label="La Condená"><i>LA</i>CONDENÁ</a>
     <p>Aceite de oliva virgen extra Cornicabra · Cosecha temprana · Osa de la Vega, Cuenca, Castilla-La Mancha.</p>
     <p>WhatsApp: <a href="https://wa.me/34611495234">+34 611 495 234</a></p>
-    <p>Correo: <a href="mailto:aceitelacondena@gmail.com">aceitelacondena@gmail.com</a></p>
+    <p>Correo: <a href="mailto:pedidos@aceitelacondena.es">pedidos@aceitelacondena.es</a></p>
     <div class="links">
       <a href="https://www.instagram.com/aceitelacondena/" target="_blank" rel="noopener">Instagram @aceitelacondena</a>
       <a href="aviso-legal.html">Aviso legal</a>
@@ -457,7 +457,7 @@ footer .links a{min-height:44px;display:inline-flex;align-items:center}
 </div>
 <script>
 {
-const TEL='34611495234', MAIL='aceitelacondena@gmail.com', P={lata:16,pack:45};
+const TEL='34611495234', MAIL='pedidos@aceitelacondena.es', P={lata:16,pack:45};
 const q={lata:0,pack:1}, VER='B';
 const $=s=>document.querySelector(s);
 const eur=n=>n.toLocaleString('es-ES')+' €';
@@ -578,7 +578,7 @@ $('#send').addEventListener('click',async()=>{
     $('#okid').textContent=id; $('#rev').hidden=true; $('#ok').hidden=false;
     $('#st2').className=''; $('#st3').className='on';
   }catch(err){
-    const mt='mailto:'+MAIL+'?subject='+encodeURIComponent('Pedido La Condená')+'&body='+encodeURIComponent(pend.msg);
+    const mt='mailto:'+MAIL+'?subject='+encodeURIComponent('Nuevo pedido · enviado a mano desde la web')+'&body='+encodeURIComponent(pend.msg);
     se.innerHTML='No hemos podido enviar el pedido. Para no perderlo, mándanoslo por correo a <b>'+MAIL+'</b>:<br><a class="btn lima" style="margin-top:8px" href="'+mt+'">Enviar por correo</a>';
   }finally{btn.disabled=false; btn.textContent='Enviar pedido';}
 });
