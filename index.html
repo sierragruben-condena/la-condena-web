@@ -1,210 +1,673 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LA CONDENÁ | Aceite de Oliva Virgen Extra de Cuenca</title>
-  <meta name="description" content="LA CONDENÁ es un aceite de oliva virgen extra de cosecha propia, nacido de nuestra tierra en Cuenca.">
-  <meta name="author" content="LA CONDENÁ">
-  <meta name="robots" content="index, follow">
-  <link rel="stylesheet" href="estilo.css">
-  <link rel="icon" type="image/png" href="favicon.png">
-  <meta property="og:title" content="LA CONDENÁ | Aceite de Oliva Virgen Extra">
-  <meta property="og:description" content="Aceite de oliva virgen extra de cosecha propia, nacido de nuestra tierra en Cuenca.">
-  <meta property="og:image" content="og-image.png">
-  <meta property="og:type" content="website">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Condená · Aceite de oliva virgen extra</title>
+<meta name="claude:search" content="Página de venta móvil para un aceite de oliva virgen extra en lata, pensada para quien llega desde Instagram. Se hace scroll y la lata se inclina y vierte aceite sobre una rebanada de pan; luego se eligen latas o packs con botones más y menos y se rellenan los datos de envío en un formulario y el pedido llega por correo. Estilo amarillo lima y negro con fotos reales en blanco y negro, kraft y cal, como una landing de producto o tienda de una sola página.">
+<meta name="description" content="AOVE Cornicabra de cosecha temprana, de Osa de la Vega (Cuenca). Lata de 500 ml 16 € · Pack de 3 latas 45 €. Haz tu pedido en la web.">
+<meta property="og:title" content="La Condená · La temprana. La elegida.">
+<meta property="og:description" content="AOVE Cornicabra de cosecha temprana. Primera cosecha, 2026. Haz tu pedido en la web.">
+<meta property="og:image" content="https://aceitelacondena.es/img/og.jpg">
+<link rel="canonical" href="https://aceitelacondena.es/">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EFFF5B'/%3E%3Cpath d='M32 10C25 22 19 30 19 39a13 13 0 0 0 26 0c0-9-6-17-13-29z' fill='%23111'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;600;800&family=Monsieur+La+Doulaise&display=swap" rel="stylesheet">
+<style>
+/* VOICE  sobria, de pueblo, poética y directa: "Abre la lata, que se manche el pan."
+   IDEA   la propia lata: cara amarilla arriba, cara negra abajo; la web se lee como girar la lata
+   PICTURE la lata real recortada, grande, que se inclina con el dedo y mancha una rebanada de pan
+   COLOUR lima #EFFF5B + negro #111, cal #F8F9F1, kraft #AE845E, mostaza impresa #CCAE5E; fotos B/N de archivo
+   TYPE   Anton (logo condensado), Instrument Serif (titulares romanos), Archivo (texto), Monsieur La Doulaise (firma) */
+:root{--lima:#EFFF5B;--lima2:#F3FC85;--negro:#111;--carbon:#1b1b19;--cal:#F8F9F1;--kraft:#AE845E;--mostaza:#CCAE5E;--oil:#D6DC1E;--gris:#6b6b63}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--negro);color:var(--cal);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:400}
+.serif{font-family:"Instrument Serif",Georgia,serif}
+.firma{font-family:"Monsieur La Doulaise",cursive;font-size:30px;line-height:1}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(56px,9vw,110px) 0}
+.h2{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(40px,10vw,64px);line-height:1;text-wrap:balance;letter-spacing:-.01em}
+.lead{font-size:17px;max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:0;font:800 16px Archivo,sans-serif;text-decoration:none;cursor:pointer}
+.btn.lima{background:var(--lima);color:var(--negro)}
+.btn.negro{background:var(--negro);color:var(--lima)}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--lima);outline-offset:3px}
+
+/* barra superior */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:10px max(5vw,18px);background:rgba(17,17,17,.92);backdrop-filter:blur(8px)}
+.wm{display:flex;align-items:flex-end;gap:2px;color:var(--lima);text-decoration:none;font-family:Anton,Impact,sans-serif;font-size:30px;line-height:.8;transform:scaleY(1.25);transform-origin:bottom}
+.wm i{font-style:normal;font-size:11px;writing-mode:vertical-rl;transform:rotate(180deg);line-height:1;margin-bottom:1px}
+.top .btn{min-height:40px;padding:0 16px;font-size:14px}
+
+/* portada */
+.hero{position:relative;background:var(--lima);color:var(--negro);overflow:hidden;padding:22px 0 0}
+.hero .giant{position:absolute;inset:auto 0 26% 0;text-align:center;font-family:Anton,Impact,sans-serif;font-size:31vw;line-height:.8;transform:scaleY(1.7);transform-origin:center;color:var(--negro);opacity:.07;white-space:nowrap;pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:6px}
+.lema{font:800 13px Archivo,sans-serif;letter-spacing:.02em}
+.hero h1{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(46px,13vw,92px);line-height:.95;text-wrap:balance}
+.hero h1 em{font-style:italic}
+.canbox{position:relative;height:min(58vh,520px);height:min(58svh,520px);display:flex;justify-content:center;align-items:center;margin-top:6px}
+.canbox img{height:min(54vh,480px);height:min(54svh,480px);max-height:480px;width:auto;filter:drop-shadow(0 30px 26px rgba(0,0,0,.35));animation:float 5s ease-in-out infinite}
+.canbox:after{content:"";position:absolute;bottom:2%;left:50%;width:min(52vw,260px);height:22px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);z-index:-1}
+@keyframes float{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+.tag{position:absolute;background:var(--negro);color:var(--lima);font:800 12px Archivo,sans-serif;padding:7px 11px;border-radius:999px;white-space:nowrap}
+.tag.a{left:max(3vw,8px);top:14%}.tag.b{right:max(3vw,8px);top:46%}.tag.c{left:max(4vw,10px);bottom:12%}
+.herobuy{background:var(--negro);color:var(--cal);padding:18px 0 22px}
+.herobuy .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;justify-content:space-between}
+.precio{font-family:"Instrument Serif",serif;font-size:30px;line-height:1}
+.precio small{display:block;font:13px Archivo,sans-serif;color:#bdbdb2;margin-top:4px}
+.herobuy .btns{display:flex;gap:10px;flex-wrap:wrap}
+
+/* cinta */
+.cinta{background:var(--lima);color:var(--negro);overflow:hidden;white-space:nowrap;font-family:Anton,Impact,sans-serif;font-size:22px;padding:10px 0;border-block:2px solid var(--negro)}
+.cinta div{display:inline-block;animation:cinta 26s linear infinite}
+.cinta span{margin:0 18px}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
+/* escena del pan */
+.pour{position:relative;height:150vh;height:150svh;background:var(--negro)}
+.stage{position:-webkit-sticky;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 70% at 60% 100%,#2a2a22 0%,#111 60%)}
+.stage .txt{position:absolute;left:0;right:0;top:calc(56px + 2vh);padding:0 max(5vw,18px);z-index:3}
+.stage .txt p{margin:0;font-family:"Instrument Serif",serif;font-size:clamp(30px,8vw,54px);line-height:1;color:var(--cal);transition:opacity .4s}
+.stage .txt p+p{color:var(--lima);font-style:italic;opacity:0}
+.stage .hint{position:absolute;left:max(5vw,18px);top:calc(56px + 2vh + clamp(70px,19vw,120px));text-align:left;font:600 13px Archivo,sans-serif;color:#a9a99e;z-index:3;transition:opacity .3s}
+.stage .hint b{display:block;font-size:20px;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+#can{position:absolute;max-width:none;z-index:2;transform-origin:100% 0;will-change:transform;filter:drop-shadow(0 18px 18px rgba(0,0,0,.5))}
+#bread{position:absolute;z-index:1}
+#flow{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.stage .end{position:absolute;left:0;right:0;bottom:calc(80px + env(safe-area-inset-bottom));text-align:center;z-index:4;opacity:0;transform:translateY(12px);transition:.4s}
+.stage .end.on{opacity:1;transform:none}
+
+/* tienda */
+.shop{background:var(--cal);color:var(--negro)}
+.shop .lead{color:#3c3c36}
+.prods{display:grid;gap:16px;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.prod{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:center;background:#fff;border-radius:22px;padding:16px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.06)}
+.prod .ph{height:170px;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.prod .ph.l{background:var(--lima)}
+.prod .ph.k{background:var(--kraft)}
+.prod .ph img{height:140px;width:auto;filter:drop-shadow(0 8px 8px rgba(0,0,0,.25))}
+.prod .ph.k .three{position:relative;width:100%;height:140px}
+.prod .ph.k .three img{position:absolute;height:140px;width:auto;bottom:0}
+.three img:nth-child(1){left:6%;transform:rotate(-7deg);height:124px!important}
+.three img:nth-child(2){left:50%;transform:translateX(-50%);z-index:1}
+.three img:nth-child(3){right:6%;transform:rotate(7deg);height:124px!important}
+.prod h3{font-family:"Instrument Serif",serif;font-size:28px;line-height:1}
+.prod .meta{margin:4px 0 0;color:var(--gris);font-size:14px}
+.prod .pr{margin:8px 0 10px;font:800 22px Archivo,sans-serif;white-space:nowrap}
+.prod .pr small{font-weight:400;font-size:13px;color:var(--gris)}
+.ahorro{position:absolute;top:12px;right:12px;background:var(--negro);color:var(--lima);font:800 12px Archivo,sans-serif;padding:5px 10px;border-radius:999px}
+.qty{display:inline-flex;align-items:center;background:var(--cal);border-radius:999px}
+.qty button{width:46px;height:46px;border:0;border-radius:50%;background:var(--negro);color:var(--lima);font:800 22px/1 Archivo,sans-serif;cursor:pointer}
+.qty button:disabled{opacity:.25;cursor:default}
+.qty output{width:42px;text-align:center;font:800 20px Archivo,sans-serif}
+.opts{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:20px;align-items:center}
+.chk{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--negro)}
+.aviso{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#ecebdf;font-size:15px}
+.aviso.ok{background:var(--lima)}
+.aviso button{margin-top:8px;min-height:44px}
+.pasos{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none;font-size:15px;color:#3c3c36}
+.pasos li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.pasos b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--negro);color:var(--lima);font-size:14px}
+
+/* por qué */
+.why{background:var(--negro)}
+.cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px max(5vw,18px) 8px;margin:0 calc(-1*max(5vw,18px));scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(78vw,330px);scroll-snap-align:center;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#222}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .cap{position:absolute;inset:auto 0 0 0;padding:70px 18px 18px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.card h3{font-family:"Instrument Serif",serif;font-size:32px;line-height:1;color:var(--lima)}
+.card p{margin:8px 0 0;font-size:15px;color:#e8e8de}
+.nav2{display:flex;gap:10px;margin-top:14px}
+.nav2 button{width:46px;height:46px;border-radius:50%;border:2px solid var(--lima);background:transparent;color:var(--lima);font:800 18px Archivo;cursor:pointer}
+
+/* cata */
+.cata{background:var(--lima);color:var(--negro)}
+.notas{display:grid;gap:14px;margin-top:26px;max-width:560px}
+.nota{display:grid;gap:2px;padding:14px 0;border-top:2px solid var(--negro);font-family:"Instrument Serif",serif;font-size:28px;line-height:1.1}
+.nota .bar{grid-column:1/-1;height:10px;border-radius:9px;background:rgba(17,17,17,.12);overflow:hidden}
+.nota .bar i{display:block;height:100%;width:0;background:var(--negro);border-radius:9px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.nota small{font:600 16px Archivo,sans-serif;color:#2b2b22}
+.usos{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.usos span{border:2px solid var(--negro);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px}
+
+/* historia */
+.story{position:relative;background:#000;overflow:hidden}
+.story .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.4;filter:grayscale(1) contrast(1.15)}
+.story .wrap{position:relative}
+.story .h2{color:var(--lima)}
+.story p{max-width:32em;font-size:17px}
+.duo{display:grid;gap:22px;align-items:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.duo img{border-radius:18px;width:100%}
+.amigos{background:var(--carbon)}
+
+/* regalo */
+.gift{background:var(--kraft);color:var(--negro)}
+.gift img{border-radius:18px}
+
+/* faq */
+.faq{background:var(--cal);color:var(--negro)}
+details{border-bottom:1px solid #d6d5c8}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font:600 17px Archivo,sans-serif;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:24px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin:0 0 18px;color:#3c3c36;max-width:40em}
+
+/* pie */
+footer{background:var(--negro);color:#bdbdb2;padding:48px 0 140px;font-size:15px}
+footer .wm{font-size:44px;margin-bottom:14px}
+footer a{color:var(--lima)}
+footer .links{display:flex;flex-wrap:wrap;gap:10px 20px;margin:18px 0}
+footer .links a{min-height:44px;display:inline-flex;align-items:center}
+
+/* barra de pedido */
+.cart{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom));background:var(--negro);border-top:2px solid var(--lima);display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .35s}
+.cart.on{transform:none}
+.cart .sum{flex:1;line-height:1.2}
+.cart .sum b{display:block;font:800 20px Archivo;color:var(--lima)}
+.cart .sum small{font-size:13px;color:#bdbdb2;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart .btn{min-height:50px;padding:0 18px;white-space:nowrap}
+.cart .btn[aria-disabled=true],.cart button.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+.wa-ico{width:20px;height:20px;flex:none}
+
+
+[hidden]{display:none!important}
+/* versión B: hoja de datos de envío */
+.sheet{position:fixed;inset:0;z-index:60;display:none;background:rgba(0,0,0,.55);align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.panel{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--cal);color:var(--negro);border-radius:24px 24px 0 0;padding:22px max(5vw,18px) calc(22px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.panel h3{font-family:"Instrument Serif",serif;font-size:34px;line-height:1}
+.panel .x{float:right;width:44px;height:44px;border-radius:50%;border:0;background:#e4e3d6;font:800 20px Archivo;cursor:pointer}
+.steps{display:flex;gap:8px;margin:10px 0 16px;font:600 13px Archivo}
+.steps span{padding:5px 10px;border-radius:999px;background:#e4e3d6}
+.steps span.on{background:var(--negro);color:var(--lima)}
+.f{display:grid;gap:12px}
+.f label{display:grid;gap:4px;font:600 14px Archivo}
+.f input,.f textarea,.f select{font:16px Archivo,sans-serif;padding:12px 14px;border:2px solid #d6d5c8;border-radius:12px;background:#fff;color:var(--negro);min-height:48px;width:100%}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--negro)}
+.f input[aria-invalid=true]{border-color:#b3261e}
+.f label.chk{display:flex;gap:10px}
+.f input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;flex:none}
+.f .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px}
+.f small{font-weight:400;color:var(--gris)}
+.err{color:#b3261e;font:600 14px Archivo;margin:8px 0 0;min-height:1em}
+.resumen{background:#fff;border-radius:16px;padding:14px 16px;margin:6px 0 14px}
+.resumen .l{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #eee}
+.resumen .l:last-child{border:0;font-weight:800;font-size:18px}
+.dat{font-size:15px;line-height:1.5;color:#3c3c36;margin:0 0 16px;white-space:pre-line}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.acts .btn{flex:1;padding:0 14px;white-space:nowrap}
+@media(min-width:900px){
+  .hero .wrap{grid-template-columns:1fr 1fr;align-items:center}
+  .canbox{grid-row:1/4;grid-column:2;height:640px}
+  .hero{padding-top:40px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<header class="menu">
-  <a class="nombre-menu" href="#inicio" aria-label="LA CONDENÁ, inicio"><img src="logo-la-condena-menu.png" alt="LA CONDENÁ — La temprana. La elegida."></a>
-  <nav aria-label="Navegación principal">
-    <a href="#historia">Nuestra historia</a><a href="#aceite">El aceite</a><a href="#comprar">Comprar</a><a href="#contacto">Contacto</a>
-  </nav>
+
+<header class="top">
+  <a class="wm" href="#inicio" aria-label="La Condená, inicio"><i>LA</i>CONDENÁ</a>
+  <a class="btn lima" href="#comprar">Comprar</a>
 </header>
 
 <main>
-<section class="portada" id="inicio">
-  <!-- Se conserva la portada original. No sustituir portada.png por portada-v2.jpeg. -->
-  <img src="portada.png" alt="Aceitunas y aceite de oliva de LA CONDENÁ" class="portada-imagen">
-  <div class="portada-texto">
-    <p>Una hermosa condena elegida.</p>
-    <a href="#aceite" class="boton">CONOCE NUESTRO ACEITE</a>
-  </div>
-</section>
-
-<section id="historia" class="historia seccion">
-  <div class="historia-contenido">
-    <div class="historia-texto">
-      <p class="etiqueta">NUESTRA HISTORIA</p>
-      <h2>Volver a la tierra.</h2>
-      <p class="historia-destacada">LA CONDENÁ nace de una idea sencilla: volver a aquello que siempre estuvo ahí.</p>
-      <p>Tres amigos, una tierra y unos olivos familiares. De ahí nace nuestro aceite: un proyecto que une amistad, raíces y ganas de recuperar el valor de las cosas hechas con sentido.</p>
-      <p>Detrás de cada lata hay una historia que comienza mucho antes de llegar a tu mesa: nuestros olivos, el cuidado del campo y el respeto por una tradición que forma parte de nuestra familia.</p>
-      <p>Elaboramos nuestro aceite a partir de aceitunas de nuestra tierra en Osa de la Vega, Cuenca, cuidando cada paso del proceso para ofrecer un AOVE honesto, intenso y natural, con el carácter propio de la variedad Cornicabra.</p>
-      <p>No buscamos ser una marca más ni perder de vista de dónde venimos. Queremos compartir algo nuestro, mantener vivas nuestras raíces y llevar a tu mesa el sabor de una tierra que sentimos como casa.</p>
-      <p class="historia-final">LA CONDENÁ. Una hermosa condena elegida.</p>
-    </div>
-    <figure class="historia-imagen">
-      <img src="historia-v2.png" alt="Aceitunas recogidas en una espuerta, origen de LA CONDENÁ">
-    </figure>
-  </div>
-</section>
-
-<section id="aceite" class="aceite seccion">
-  <div class="aceite-contenido">
-    <figure class="aceite-imagen"><img src="aceite-v2.jpeg" alt="Lata de aceite de oliva virgen extra LA CONDENÁ"></figure>
-    <div class="aceite-texto">
-      <p class="etiqueta">EL ACEITE</p>
-      <h2>Un aceite con carácter.</h2>
-      <p class="aceite-destacada">Aceite de oliva virgen extra de cosecha propia, nacido de nuestra tierra y elaborado con cuidado.</p>
-      <p>La variedad Cornicabra ofrece un aceite de gran personalidad: en sus tonos puede recordar a la hierba recién cortada, la hoja de olivo y la aceituna verde, con matices que evolucionan hacia notas más maduras y doradas según el momento de recolección.</p>
-      <p>En boca se muestra intenso y con cuerpo, con un amargor característico y un picor progresivo que se hace notar al final y puede dejar ese pequeño cosquilleo o carraspeo en la garganta. No es un defecto: es parte de su carácter y está relacionado, entre otros factores, con la presencia natural de compuestos fenólicos.</p>
-      <p>Estos compuestos, como el oleocantal, se investigan por su actividad antioxidante y su potencial relación con procesos antiinflamatorios. Es una cualidad propia de determinados componentes del aceite de oliva virgen extra, no un efecto medicinal ni un sustituto de ningún tratamiento.</p>
-      <div class="aceite-datos">
-        <div><strong>100%</strong><span>Cosecha propia</span></div>
-        <div><strong>AOVE</strong><span>Virgen extra</span></div>
-        <div><strong>500 ml</strong><span>Formato</span></div>
-        <div><strong>CORNICABRA</strong><span>Variedad</span></div>
-      </div>
-      <a href="#comprar" class="boton">DESCUBRE EL ACEITE</a>
+<section class="hero" id="inicio">
+  <div class="giant" aria-hidden="true">CONDENÁ</div>
+  <div class="wrap">
+    <p class="lema">LA TEMPRANA. LA ELEGIDA.</p>
+    <h1>Una hermosa condena <em>elegida.</em></h1>
+    <div class="canbox">
+      <img src="img/lata.png" alt="Lata de La Condená, aceite de oliva virgen extra, 500 ml: cara amarilla con el logotipo y cara negra con un paisaje nocturno" fetchpriority="high">
+      <span class="tag a">Cornicabra</span>
+      <span class="tag b">Cosecha temprana</span>
+      <span class="tag c">Extracción en frío</span>
     </div>
   </div>
 </section>
 
-<section id="comprar" class="comprar seccion">
-    <div class="comprar-cabecera">
-        <p class="etiqueta">COMPRAR</p>
-        <p>Nuestro aceite, directamente desde nuestra tierra hasta tu mesa.</p>
-    </div>
+<div class="herobuy">
+  <div class="wrap">
+    <div class="precio">Lata 500 ml · 16 €<small>Pack de 3 latas, 45 € · IVA incluido</small></div>
+    <div class="btns"><a class="btn lima" href="#comprar">Hacer mi pedido</a></div>
+  </div>
+</div>
 
-    <div class="comprar-opciones">
+<div class="cinta" aria-hidden="true"><div>
+  <span>PRIMERA COSECHA 2026</span><span>·</span><span>CORNICABRA</span><span>·</span><span>100 % COSECHA PROPIA</span><span>·</span><span>OSA DE LA VEGA, CUENCA</span><span>·</span><span>EDICIÓN LIMITADA</span><span>·</span>
+  <span>PRIMERA COSECHA 2026</span><span>·</span><span>CORNICABRA</span><span>·</span><span>100 % COSECHA PROPIA</span><span>·</span><span>OSA DE LA VEGA, CUENCA</span><span>·</span><span>EDICIÓN LIMITADA</span><span>·</span>
+</div></div>
 
-        <div class="comprar-tarjeta">
-            <h3>LATA INDIVIDUAL</h3>
-            <p class="comprar-formato">500 ml</p>
-            <p class="comprar-precio">16 €</p>
-            <p class="comprar-iva">IVA incluido</p>
-            <a class="boton boton-compra boton-compra-principal"
-               href="https://wa.me/34611495234?text=Hola%2C%20quiero%20comprar%20una%20lata%20de%20LA%20CONDEN%C3%81%20de%20500%20ml%20por%2016%20%E2%82%AC."
-               target="_blank" rel="noopener noreferrer">
-                COMPRAR LATA
-            </a>
-        </div>
-
-        <div class="comprar-tarjeta comprar-tarjeta-destacada">
-            <h3>PACK DE 3 LATAS</h3>
-            <p class="comprar-formato">3 × 500 ml · 1,5 litros</p>
-            <p class="comprar-precio">45 €</p>
-            <p class="comprar-iva">IVA incluido</p>
-            <a class="boton boton-compra boton-compra-principal"
-               href="https://wa.me/34611495234?text=Hola%2C%20quiero%20comprar%20un%20pack%20de%203%20latas%20de%20500%20ml%20por%2045%20%E2%82%AC."
-               target="_blank" rel="noopener noreferrer">
-                COMPRAR PACK DE 3
-            </a>
-            <span class="comprar-recomendado">ENVÍOS DISPONIBLES</span>
-            
-        </div>
-            <div class="comprar-escaparate">
-          <img src="comprar-v2.jpeg" alt="Lata y cajas de LA CONDENÁ preparadas para llevar a casa">
-        </div>
-
-    </div>
-
-    <p class="comprar-envios">
-        ENVÍOS A PARTIR DE UN PACK DE 3 LATAS DE 500 ML
-    </p>
+<section class="pour" id="pan" aria-label="La lata vierte aceite sobre el pan al hacer scroll">
+  <div class="stage" id="stage">
+    <div class="txt"><p>Abre la lata, que se manche el pan.</p><p>Luego hablamos.</p></div>
+    <svg id="bread" viewBox="0 0 320 200" aria-hidden="true">
+      <defs>
+        <radialGradient id="crumb" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#f3e3bf"/><stop offset=".7" stop-color="#e6cc98"/><stop offset="1" stop-color="#cfa96a"/></radialGradient>
+        <linearGradient id="crust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8692e"/><stop offset="1" stop-color="#6a3a14"/></linearGradient>
+        <radialGradient id="oilg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f3f36a" stop-opacity=".95"/><stop offset=".6" stop-color="#c9c41c" stop-opacity=".85"/><stop offset="1" stop-color="#9c8d10" stop-opacity=".7"/></radialGradient>
+        <clipPath id="sliceClip"><path id="sliceTop" d="M28 92C22 58 60 30 112 26c40-3 62 8 96 4 46-5 92 18 88 58-3 30-38 50-92 56-46 5-70-2-110 2-44 4-71-20-76-54z"/></clipPath>
+      </defs>
+      <ellipse cx="164" cy="176" rx="150" ry="18" fill="#000" opacity=".45"/>
+      <path d="M28 108C22 74 60 46 112 42c40-3 62 8 96 4 46-5 92 18 88 58-3 30-38 50-92 56-46 5-70-2-110 2-44 4-71-20-76-54z" fill="url(#crust)"/>
+      <use href="#sliceTop" fill="url(#crust)"/>
+      <path d="M38 92C34 64 66 40 112 36c40-3 62 8 96 4 40-4 80 16 77 50-3 26-34 43-82 48-46 5-70-2-110 2-38 3-61-16-55-48z" fill="url(#crumb)"/>
+      <g id="holes" fill="#c79d5e" opacity=".55"></g>
+      <g clip-path="url(#sliceClip)">
+        <path id="puddle" fill="url(#oilg)" d=""/>
+        <ellipse id="gloss" cx="150" cy="84" rx="0" ry="0" fill="#fffde0" opacity=".55"/>
+      </g>
+    </svg>
+    <img id="can" src="img/lata.png" alt="">
+    <svg id="flow" aria-hidden="true">
+      <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8b414"/><stop offset=".45" stop-color="#eef25a"/><stop offset="1" stop-color="#a9a00f"/></linearGradient></defs>
+      <path id="stream" fill="none" stroke="url(#sg)" stroke-linecap="round" d=""/>
+      <path id="stream2" fill="none" stroke="#fdffc2" stroke-linecap="round" opacity=".6" d=""/>
+      <circle id="drop" r="0" fill="#e4e83a"/>
+    </svg>
+    <p class="hint" id="hint">Desliza con el dedo <b style="display:inline-block">↓</b></p>
+    <div class="end" id="end"><a class="btn lima" href="#comprar">Quiero mi lata</a></div>
+  </div>
 </section>
 
-
-<section id="contacto" class="contacto seccion">
-  <div class="contacto-contenido">
-    <p class="etiqueta">CONTACTO</p><h2>Hablemos.</h2>
-    <p class="contacto-texto">¿Quieres probar LA CONDENÁ, hacer un pedido o simplemente conocer un poco más nuestra historia?</p>
-    <div class="contacto-datos">
-      <div class="contacto-item"><h3>WhatsApp</h3><p>+34 611 495 234</p><a href="https://wa.me/34611495234?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20LA%20CONDEN%C3%81." class="boton" target="_blank" rel="noopener noreferrer">ESCRÍBENOS</a></div>
-      <div class="contacto-item"><h3>Email</h3><p>Escríbenos para pedidos, dudas o colaboraciones.</p><a href="mailto:aceitelacondena@gmail.es" class="boton boton-secundario">ENVIAR EMAIL</a></div>
+<section class="shop band" id="comprar">
+  <div class="wrap">
+    <h2 class="h2">Haz tu pedido</h2>
+    <p class="lead">Elige con + y −. Al pulsar el botón rellenas tus datos de envío y nos llega el pedido al momento. Luego te escribimos para confirmarlo.</p>
+    <div class="prods">
+      <article class="prod">
+        <div class="ph l"><img src="img/lata.png" alt="Una lata de 500 ml"></div>
+        <div>
+          <h3>Una lata</h3>
+          <p class="meta">500 ml · AOVE Cornicabra</p>
+          <p class="pr">16 € <small>IVA incl.</small></p>
+          <div class="qty"><button type="button" data-k="lata" data-d="-1" aria-label="Quitar una lata">−</button><output id="q-lata" aria-live="polite">0</output><button type="button" data-k="lata" data-d="1" aria-label="Añadir una lata">+</button></div>
+        </div>
+      </article>
+      <article class="prod">
+        <span class="ahorro">Ahorras 3 €</span>
+        <div class="ph k"><div class="three"><img src="img/lata.png" alt=""><img src="img/lata.png" alt="Tres latas de 500 ml"><img src="img/lata.png" alt=""></div></div>
+        <div>
+          <h3>Pack de 3</h3>
+          <p class="meta">3 latas · 1,5 litros · con envío</p>
+          <p class="pr">45 € <small>IVA incl.</small></p>
+          <div class="qty"><button type="button" data-k="pack" data-d="-1" aria-label="Quitar un pack">−</button><output id="q-pack" aria-live="polite">1</output><button type="button" data-k="pack" data-d="1" aria-label="Añadir un pack">+</button></div>
+        </div>
+      </article>
     </div>
-    <p class="contacto-final">Algunas cosas se fueron, otras aprendieron a quedarse.</p>
+    <div class="opts">
+      <label class="chk"><input type="checkbox" id="regalo"> Es para regalar</label>
+    </div>
+    <div class="aviso" id="aviso"></div>
+    <ol class="pasos">
+      <li><b>1</b><span>Elige latas o packs. Los envíos van a partir de un pack de 3 latas.</span></li>
+      <li><b>2</b><span>Pulsa «Hacer pedido», pon tus datos y revisa el pedido antes de enviarlo.</span></li>
+      <li><b>3</b><span>Te escribimos por WhatsApp o email para confirmarte el pago y la entrega.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="why band" id="aceite">
+  <div class="wrap">
+    <h2 class="h2">Por qué sabe así</h2>
+    <p class="lead">Verde. Temprana. Elegida. Lo que va dentro de la lata, de nuestro olivar a tu mesa.</p>
+    <div class="cards" id="cards">
+      <article class="card"><img src="img/recogida.jpg" alt="Recogida de aceituna verde sobre mantos en el olivar" loading="lazy"><div class="cap"><h3>Temprana</h3><p>Recogemos la aceituna todavía verde, al principio de la campaña. Da menos aceite, pero con más carácter.</p></div></article>
+      <article class="card"><img src="img/chorro.jpg" alt="Chorro de aceite verde lima recién extraído en la almazara" loading="lazy"><div class="cap"><h3>En frío, en horas</h3><p>La aceituna llega a la almazara Olivares de Altomira en cuestión de horas y se extrae en frío.</p></div></article>
+      <article class="card"><img src="img/cajas_aceituna.jpg" alt="Cajas de colores llenas de aceituna ante una nave encalada" loading="lazy"><div class="cap"><h3>Cosecha propia</h3><p>100 % de nuestros olivos familiares en Osa de la Vega (Cuenca). Variedad Cornicabra.</p></div></article>
+      <article class="card"><img src="img/g_26_6.jpg" alt="Puerta antigua de madera verde con la firma La Condená" loading="lazy"><div class="cap"><h3>Edición limitada</h3><p>Es nuestra primera cosecha, la 2026/27. Cuando se acabe, hasta el año que viene.</p></div></article>
+    </div>
+    <div class="nav2"><button type="button" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-dir="1" aria-label="Siguiente">→</button></div>
+  </div>
+</section>
+
+<section class="cata band" id="cata">
+  <div class="wrap">
+    <h2 class="h2">Un aceite con carácter</h2>
+    <p class="lead">Huele a hierba recién cortada, a hoja de olivo y a aceituna verde. En boca, amargor y un picor que llega poco a poco.</p>
+    <div class="notas" id="notas">
+      <div class="nota"><span>Nariz</span><small>hierba recién cortada · hoja de olivo · aceituna verde</small></div>
+      <div class="nota"><span>Boca</span><small>amargor y picor progresivo</small></div>
+      <div class="nota"><span>Variedad</span><small>Cornicabra, la de Castilla-La Mancha</small></div>
+    </div>
+    <div class="usos"><span>Pan mojado</span><span>Tomate y sal</span><span>Ensalada</span><span>Pisto</span><span>Tostada del desayuno</span><span>Siempre en crudo al final</span></div>
+  </div>
+</section>
+
+<section class="story band" id="nombre">
+  <img class="bg" src="img/luz.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <h2 class="h2">¿Por qué La Condená?</h2>
+    <p>En Osa de la Vega hay una mina romana que llaman La Condenada. De ella los romanos sacaban una piedra capaz de dejar pasar la luz, el lapis specularis, que usaban como cristal en sus ventanas.</p>
+    <p>Ellos querían extraer la luz de la tierra. Nosotros también. No sólida, sino líquida.</p>
+    <p class="firma" style="color:var(--lima);margin-top:18px">La Condená</p>
+  </div>
+</section>
+
+<section class="amigos band" id="nosotros">
+  <div class="wrap duo">
+    <img src="img/amigos.jpg" alt="Foto de archivo en blanco y negro: hombres del pueblo ante un muro de piedra" loading="lazy">
+    <div>
+      <h2 class="h2" style="color:var(--lima)">Tres amigos y unos olivos</h2>
+      <p class="lead">No queríamos volver, pero la tierra insistió. Somos tres amigos de Osa de la Vega que recuperamos los olivos de la familia. No buscamos ser una marca más: queremos un aceite que hable del pueblo, de la mesa del bar y de la gente que lo trabajó antes que nosotros.</p>
+      <p class="lead" style="color:#bdbdb2">Una condena hermosa, elegida y compartida: la de la amistad, que no se impone pero ata.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gift band" id="regalar">
+  <div class="wrap duo">
+    <div>
+      <h2 class="h2">Primera cosecha, primera Navidad</h2>
+      <p class="lead">El pack de 3 latas viaja en su caja kraft con el rostro que llora aceite. Para la mesa de casa, para la cesta o para quien se lo merece. Marca «Es para regalar» y te lo preparamos.</p>
+      <a class="btn negro" href="#comprar" data-add="pack">Añadir un pack</a>
+    </div>
+    <img src="img/arbol.jpg" alt="Árbol de Navidad hecho con cajas kraft y latas de La Condená ante una pared encalada" loading="lazy">
+  </div>
+</section>
+
+<section class="faq band" id="dudas">
+  <div class="wrap">
+    <h2 class="h2">Dudas rápidas</h2>
+    <div style="margin-top:20px">
+      <details><summary>¿Hacéis envíos?</summary><p>Sí, a partir de un pack de 3 latas. Te confirmamos el coste y el plazo por WhatsApp o email cuando recibamos tu pedido.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>Lo acordamos contigo por WhatsApp o email al confirmar el pedido.</p></details>
+      <details><summary>¿Y si solo quiero una lata?</summary><p>Escríbenos igual. Las latas sueltas no se envían, pero te contamos cómo hacerte con ella.</p></details>
+      <details><summary>¿Por qué en lata?</summary><p>La lata no deja pasar la luz, que es uno de los enemigos del aceite. Guárdala cerrada, lejos del calor y de los fogones.</p></details>
+      <details><summary>¿Qué significa «cosecha temprana»?</summary><p>Que la aceituna se recoge verde, al principio de la campaña. Sale menos aceite por kilo, pero más verde, más aromático y con más amargor y picor.</p></details>
+    </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <p>2026 LA CONDENÁ</p>
-  <p>Aceite de Oliva Virgen Extra · Osa de la Vega (Cuenca)</p>
-<div class="enlaces-legales">
-    <a href="aviso-legal.html">Aviso legal</a>
-    <a href="privacidad.pdf" target="_blank" rel="noopener">Privacidad (PDF)</a>
-    <a href="cookies.html">Política de cookies</a>
-    <a href="bases-sorteo-navidad.pdf" target="_blank" rel="noopener">Bases legales – Sorteo Navidad 2026 (PDF)</a>
-    <button type="button" id="abrir-cookies" class="enlace-boton">Configurar cookies</button>
-</div>
+  <div class="wrap">
+    <a class="wm" href="#inicio" aria-label="La Condená"><i>LA</i>CONDENÁ</a>
+    <p>Aceite de oliva virgen extra Cornicabra · Cosecha temprana · Osa de la Vega, Cuenca, Castilla-La Mancha.</p>
+    <p>WhatsApp: <a href="https://wa.me/34611495234">+34 611 495 234</a></p>
+    <p>Correo: <a href="mailto:aceitelacondena@gmail.com">aceitelacondena@gmail.com</a></p>
+    <div class="links">
+      <a href="https://www.instagram.com/aceitelacondena/" target="_blank" rel="noopener">Instagram @aceitelacondena</a>
+      <a href="aviso-legal.html">Aviso legal</a>
+      <a href="privacidad.pdf" target="_blank" rel="noopener">Privacidad (PDF)</a>
+      <a href="cookies.html">Política de cookies</a>
+      <a href="bases-sorteo-navidad.pdf" target="_blank" rel="noopener">Bases del sorteo de Navidad (PDF)</a>
+    </div>
+    <p class="firma" style="color:var(--lima)">Bendita condena</p>
+  </div>
 </footer>
 
-<div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Configuración de cookies" hidden>
-  <div class="cookie-copy"><strong>Tu privacidad importa</strong><p>Utilizamos cookies técnicas necesarias y, si lo autorizas, cookies analíticas de Google Analytics 4 para conocer el uso de la web.</p><a href="cookies.html">Leer la política de cookies</a></div>
-  <div class="cookie-actions"><button id="cookies-rechazar" class="cookie-btn cookie-secondary">Rechazar</button><button id="cookies-configurar" class="cookie-btn cookie-secondary">Configurar</button><button id="cookies-aceptar" class="cookie-btn cookie-primary">Aceptar todas</button></div>
+<div class="cart" id="cart" role="region" aria-label="Tu pedido">
+  <div class="sum"><b id="tot">45 €</b><small id="sumtxt">1 pack de 3 latas</small></div>
+  <button type="button" class="btn lima" id="wa">
+    Hacer pedido</button>
 </div>
-<div class="cookie-modal" id="cookie-modal" hidden>
-  <div class="cookie-panel" role="dialog" aria-modal="true" aria-labelledby="cookie-title">
-    <button type="button" class="cookie-close" id="cerrar-cookies" aria-label="Cerrar">×</button>
-    <p class="etiqueta">PREFERENCIAS</p><h2 id="cookie-title">Configura tus cookies</h2>
-    <p>Las cookies técnicas son necesarias para el funcionamiento básico. Las analíticas solo se activarán si las aceptas.</p>
-    <label class="cookie-option"><span><strong>Cookies técnicas</strong><small>Necesarias para el funcionamiento de la web.</small></span><input type="checkbox" checked disabled></label>
-    <label class="cookie-option"><span><strong>Cookies analíticas</strong><small>Google Analytics 4. Nos ayudan a medir visitas y mejorar la web.</small></span><input type="checkbox" id="consentimiento-analiticas"></label>
-    <div class="cookie-actions"><button id="guardar-preferencias" class="cookie-btn cookie-primary">Guardar preferencias</button><button id="rechazar-modal" class="cookie-btn cookie-secondary">Rechazar analíticas</button></div>
+
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+  <div class="panel">
+    <button type="button" class="x" id="sh-x" aria-label="Cerrar">×</button>
+    <h3 id="sh-t">Datos del pedido</h3>
+    <div class="steps"><span class="on" id="st1">1 · Tus datos</span><span id="st2">2 · Revisar y enviar</span><span id="st3">3 · Listo</span></div>
+    <form class="f" id="fdat" novalidate>
+      <label>Nombre y apellidos<input id="d-nom" autocomplete="name" required></label>
+      <label>Teléfono<input id="d-tel" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      <label>Correo<input id="d-mail" type="email" inputmode="email" autocomplete="email" required></label>
+      <input id="d-web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div id="envio-f" class="f">
+        <label>Dirección<input id="d-dir" autocomplete="street-address" required placeholder="Calle, número, piso"></label>
+        <div class="two">
+          <label>Código postal<input id="d-cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" required></label>
+          <label>Localidad<input id="d-loc" autocomplete="address-level2" required></label>
+        </div>
+        <label>Provincia<input id="d-prov" autocomplete="address-level1" required></label>
+      </div>
+      <p class="aviso" id="sin-envio" style="margin:0">Las latas sueltas no se envían: déjanos tu nombre y teléfono y te decimos cómo recogerlas.</p>
+      <label>Notas <small>(opcional: horario de entrega, dedicatoria si es regalo…)</small><textarea id="d-not" rows="2"></textarea></label>
+      <label class="chk" style="align-items:flex-start;font-weight:400;font-size:14px"><input type="checkbox" id="d-priv" style="margin-top:2px;flex:none"> <span>Acepto que La Condená use estos datos solo para preparar y enviar mi pedido. <a href="privacidad.pdf" target="_blank" rel="noopener">Política de privacidad</a></span></label>
+      <p class="err" id="ferr" role="alert"></p>
+      <div class="acts"><button class="btn negro" type="submit">Continuar</button></div>
+    </form>
+    <div id="rev" hidden>
+      <div class="resumen" id="res"></div>
+      <p class="dat" id="dat"></p>
+      <div class="acts"><button type="button" class="btn line" id="volver">Cambiar datos</button><button type="button" class="btn negro" id="send">Enviar pedido</button></div>
+      <p class="err" id="serr" role="alert"></p>
+      <p style="font-size:13px;color:var(--gris);margin:12px 0 0">Nos llega tu pedido al momento y te escribimos por WhatsApp o email para confirmarte el pago y la entrega.</p>
+    </div>
+    <div id="ok" hidden style="text-align:center;padding:10px 0 6px">
+      <div style="font-size:48px;line-height:1">✓</div>
+      <h3 style="margin-top:8px">¡Pedido recibido!</h3>
+      <p style="margin:8px 0 2px">Número de pedido</p><p id="okid" style="font:800 20px Archivo;margin:0 0 12px"></p>
+      <p style="color:#3c3c36;margin:0 0 16px">Te escribiremos por WhatsApp o email para confirmarte el pago y la entrega.</p>
+      <button type="button" class="btn negro" id="okx">Cerrar</button>
+    </div>
   </div>
 </div>
-
 <script>
-/* Sustituye este valor por tu ID real de GA4 (formato G-XXXXXXXXXX) cuando lo tengas. */
-const GA4_MEASUREMENT_ID = "G-MBKDJ79Z0C";
-const CONSENT_KEY = "laCondenaCookieConsent";
+{
+const TEL='34611495234', MAIL='aceitelacondena@gmail.com', P={lata:16,pack:45};
+const q={lata:0,pack:1}, VER='B';
+const $=s=>document.querySelector(s);
+const eur=n=>n.toLocaleString('es-ES')+' €';
 
-function cargarGoogleAnalytics() {
-  if (!/^G-[A-Z0-9]+$/.test(GA4_MEASUREMENT_ID) || window.ga4Loaded) return;
-  window.ga4Loaded = true;
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_MEASUREMENT_ID);
-  document.head.appendChild(script);
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  window.gtag = gtag;
-  gtag("js", new Date());
-  gtag("config", GA4_MEASUREMENT_ID);
+/* ---------- pedido ---------- */
+function render(){
+  $('#q-lata').textContent=q.lata; $('#q-pack').textContent=q.pack;
+  document.querySelectorAll('.qty button[data-d="-1"]').forEach(b=>b.disabled=q[b.dataset.k]===0);
+  const tot=q.lata*P.lata+q.pack*P.pack, parts=[];
+  if(q.pack) parts.push(q.pack+(q.pack>1?' packs':' pack')+' de 3 latas');
+  if(q.lata) parts.push(q.lata+(q.lata>1?' latas sueltas':' lata suelta'));
+  $('#tot').textContent=tot?eur(tot):'0 €';
+  $('#sumtxt').textContent=parts.length?parts.join(' + '):'Elige latas o un pack';
+  const av=$('#aviso'), envio=q.pack>0;
+  if(!tot){av.className='aviso';av.textContent='Tu pedido está vacío. Añade una lata o un pack.';}
+  else if(envio){av.className='aviso ok';av.innerHTML='<b>✓ Con envío.</b> Total '+eur(tot)+', IVA incluido. El coste del envío te lo confirmamos por WhatsApp o email.';}
+  else if(q.lata>=3){av.className='aviso';av.innerHTML='Con 3 latas te sale mejor el pack: <b>45 € en vez de 48 €</b>, y con envío.<br><button type="button" class="btn negro" id="topack">Cambiar 3 latas por un pack</button>';}
+  else{av.className='aviso';av.textContent='Las latas sueltas no se envían. Si quieres envío, añade un pack de 3; si no, escríbenos y lo vemos.';}
+  const lines=[];
+  if(q.pack) lines.push('• '+q.pack+' × pack de 3 latas ('+eur(q.pack*P.pack)+')');
+  if(q.lata) lines.push('• '+q.lata+' × lata de 500 ml ('+eur(q.lata*P.lata)+')');
+  let msg='Hola, quiero hacer un pedido de La Condená:\n'+lines.join('\n')+'\nTotal: '+eur(tot)+' (IVA incl.)';
+  if($('#regalo').checked) msg+='\nEs para regalar 🎁';
+  msg+=envio?'\nEnvío a (código postal):':'\n¿Cómo puedo recogerlo?';
+  msg+='\n\n(Pedido desde la web de Instagram · '+VER+')';
+  const wa=$('#wa');
+  wa.setAttribute('aria-disabled',tot?'false':'true');
 }
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.qty button');
+  if(b){q[b.dataset.k]=Math.max(0,Math.min(20,q[b.dataset.k]+ +b.dataset.d));render();return;}
+  if(e.target.id==='topack'){q.lata-=3;q.pack+=1;render();return;}
+  const a=e.target.closest('[data-add]');
+  if(a){q[a.dataset.add]+=1;render();}
+  const n=e.target.closest('.nav2 button');
+  if(n){const c=$('#cards');c.scrollBy({left:+n.dataset.dir*c.firstElementChild.offsetWidth,behavior:'smooth'});}
+});
+$('#regalo').addEventListener('change',render);
+render();
 
-const banner = document.getElementById("cookie-banner");
-const modal = document.getElementById("cookie-modal");
-const analyticsToggle = document.getElementById("consentimiento-analiticas");
 
-function leerConsentimiento() {
-  try { return JSON.parse(localStorage.getItem(CONSENT_KEY)); } catch(e) { return null; }
+/* ---------- versión B: datos de envío, el pedido llega por correo ---------- */
+/* Los pedidos se envían por correo con FormSubmit (formsubmit.co), sin servidor propio.
+   El primer pedido manda a MAIL un correo de activación: hay que pulsar el enlace una vez.
+   Para cambiar el correo que recibe los pedidos, cambia MAIL arriba (y vuelve a activar). */
+const API='https://formsubmit.co/ajax/'+MAIL;
+const sheet=$('#sheet'), F=['nom','tel','mail','dir','cp','loc','prov','not']; let pend={};
+const val=k=>$('#d-'+k).value.trim();
+try{const sv=JSON.parse(localStorage.getItem('lc-datos')||'{}');F.forEach(k=>{if(sv[k]&&k!=='not')$('#d-'+k).value=sv[k]})}catch(e){}
+function lineas(){const L=[];if(q.pack)L.push([q.pack+' × pack de 3 latas',q.pack*P.pack]);if(q.lata)L.push([q.lata+' × lata de 500 ml',q.lata*P.lata]);return L;}
+function abrir(){
+  const envio=q.pack>0;
+  $('#envio-f').hidden=!envio; $('#sin-envio').hidden=envio;
+  $('#fdat').hidden=false; $('#rev').hidden=true; $('#ok').hidden=true; $('#st1').className='on'; $('#st2').className=''; $('#st3').className='';
+  $('#ferr').textContent=''; sheet.classList.add('on'); document.body.style.overflow='hidden';
+  setTimeout(()=>$('#d-nom').focus(),50);
 }
-function guardarConsentimiento(analytics) {
-  const value = { necessary: true, analytics: !!analytics, date: new Date().toISOString() };
-  localStorage.setItem(CONSENT_KEY, JSON.stringify(value));
-  banner.hidden = true;
-  modal.hidden = true;
-  if (value.analytics) cargarGoogleAnalytics();
-}
-function abrirModal() {
-  const current = leerConsentimiento();
-  analyticsToggle.checked = !!(current && current.analytics);
-  modal.hidden = false;
-}
-const currentConsent = leerConsentimiento();
-if (!currentConsent) banner.hidden = false;
-else if (currentConsent.analytics) cargarGoogleAnalytics();
+function cerrar(){sheet.classList.remove('on');document.body.style.overflow='';}
+$('#wa').addEventListener('click',()=>{if(q.lata+q.pack)abrir();});
+$('#sh-x').addEventListener('click',cerrar);
+sheet.addEventListener('click',e=>{if(e.target===sheet)cerrar();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))cerrar();});
+$('#volver').addEventListener('click',()=>{$('#fdat').hidden=false;$('#rev').hidden=true;$('#st1').className='on';$('#st2').className='';});
+$('#fdat').addEventListener('submit',e=>{
+  e.preventDefault();
+  const envio=q.pack>0, req=envio?['nom','tel','mail','dir','cp','loc','prov']:['nom','tel','mail'];
+  let bad=null;
+  req.forEach(k=>{const el=$('#d-'+k);let ok=!!val(k);if(k==='cp'&&ok)ok=/^\d{5}$/.test(val(k));if(k==='tel'&&ok)ok=val(k).replace(/\D/g,'').length>=9;if(k==='mail'&&ok)ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val(k));el.setAttribute('aria-invalid',ok?'false':'true');if(!ok&&!bad)bad=el;});
+  if(!bad&&!$('#d-priv').checked){bad=$('#d-priv');}
+  if(bad){$('#ferr').textContent=bad.id==='d-cp'?'Revisa el código postal (5 números).':bad.id==='d-tel'?'Revisa el teléfono.':bad.id==='d-mail'?'Revisa el correo electrónico.':bad.id==='d-priv'?'Marca la casilla de privacidad para continuar.':'Rellena los campos marcados.';bad.focus();return;}
+  try{const o={};F.forEach(k=>o[k]=val(k));localStorage.setItem('lc-datos',JSON.stringify(o));}catch(err){}
+  const L=lineas(), tot=L.reduce((a,l)=>a+l[1],0), esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  $('#res').innerHTML=L.map(l=>`<div class="l"><span>${l[0]}</span><span>${eur(l[1])}</span></div>`).join('')+`<div class="l"><span>Total (IVA incl.)</span><span>${eur(tot)}</span></div>`;
+  const regalo=$('#regalo').checked;
+  let dat=val('nom')+' · '+val('tel');
+  if(envio) dat+='\n'+val('dir')+'\n'+val('cp')+' '+val('loc')+' ('+val('prov')+')';
+  if(regalo) dat+='\nEs para regalar 🎁';
+  if(val('mail')) dat+='\n'+val('mail');
+  if(val('not')) dat+='\nNotas: '+val('not');
+  dat+=envio?'\nEnvío: te confirmamos el coste por WhatsApp o email.':'\nRecogida: te decimos cómo por WhatsApp o email.';
+  $('#dat').textContent=dat;
+  let msg='Hola, quiero hacer un pedido de La Condená:\n'+L.map(l=>'• '+l[0]+' ('+eur(l[1])+')').join('\n')+'\nTotal: '+eur(tot)+' (IVA incl.)';
+  msg+='\n\nNombre: '+val('nom')+'\nTeléfono: '+val('tel')+'\nCorreo: '+val('mail');
+  if(envio) msg+='\nDirección: '+val('dir')+'\nCP y localidad: '+val('cp')+' '+val('loc')+'\nProvincia: '+val('prov');
+  else msg+='\n¿Cómo puedo recogerlo?';
+  if(regalo) msg+='\nEs para regalar 🎁';
+  if(val('not')) msg+='\nNotas: '+val('not');
+  msg+='\n\n(Pedido desde aceitelacondena.es)';
+  pend={msg,envio,regalo};
+  $('#fdat').hidden=true; $('#rev').hidden=false; $('#st1').className=''; $('#st2').className='on';
+  void esc;
+});
 
-document.getElementById("cookies-aceptar").addEventListener("click", () => guardarConsentimiento(true));
-document.getElementById("cookies-rechazar").addEventListener("click", () => guardarConsentimiento(false));
-document.getElementById("cookies-configurar").addEventListener("click", abrirModal);
-document.getElementById("abrir-cookies").addEventListener("click", abrirModal);
-document.getElementById("cerrar-cookies").addEventListener("click", () => modal.hidden = true);
-document.getElementById("guardar-preferencias").addEventListener("click", () => guardarConsentimiento(analyticsToggle.checked));
-document.getElementById("rechazar-modal").addEventListener("click", () => guardarConsentimiento(false));
+$('#send').addEventListener('click',async()=>{
+  const btn=$('#send'), se=$('#serr'); se.innerHTML='';
+  btn.disabled=true; btn.textContent='Enviando…';
+  const L=lineas(), tot=L.reduce((a,l)=>a+l[1],0), envio=q.pack>0;
+  const d=new Date(), p2=n=>String(n).padStart(2,'0');
+  const id='LC-'+String(d.getFullYear()).slice(2)+p2(d.getMonth()+1)+p2(d.getDate())+'-'+p2(d.getHours())+p2(d.getMinutes())+'-'+Math.random().toString(36).slice(2,5).toUpperCase();
+  const body={
+    _subject:'Nuevo pedido '+id+' · '+eur(tot)+' · '+val('nom'),
+    _template:'table', _captcha:'false', _replyto:val('mail'), _honey:$('#d-web').value,
+    'Pedido':id,
+    'Productos':L.map(l=>l[0]+' ('+eur(l[1])+')').join(' + '),
+    'Total (IVA incl.)':eur(tot),
+    'Nombre':val('nom'), 'Teléfono':val('tel'), 'Correo':val('mail'),
+    'Dirección':envio?val('dir'):'Sin envío (latas sueltas): quiere saber cómo recogerlas',
+    'Código postal':envio?val('cp'):'', 'Localidad':envio?val('loc'):'', 'Provincia':envio?val('prov'):'',
+    'Es para regalar':pend.regalo?'Sí':'No',
+    'Notas':val('not')||'—',
+    'Privacidad':'Aceptada', 'Origen':'aceitelacondena.es'};
+  let r=null;
+  try{
+    if($('#d-web').value) throw new Error('spam');
+    const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),15000);
+    const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ctl.signal});
+    clearTimeout(to); r=await res.json(); if(!res.ok||String(r.success)!=='true') throw new Error(r&&r.message||'error');
+    $('#okid').textContent=id; $('#rev').hidden=true; $('#ok').hidden=false;
+    $('#st2').className=''; $('#st3').className='on';
+  }catch(err){
+    const mt='mailto:'+MAIL+'?subject='+encodeURIComponent('Pedido La Condená')+'&body='+encodeURIComponent(pend.msg);
+    se.innerHTML='No hemos podido enviar el pedido. Para no perderlo, mándanoslo por correo a <b>'+MAIL+'</b>:<br><a class="btn lima" style="margin-top:8px" href="'+mt+'">Enviar por correo</a>';
+  }finally{btn.disabled=false; btn.textContent='Enviar pedido';}
+});
+$('#okx').addEventListener('click',()=>{cerrar();q.lata=0;q.pack=1;$('#regalo').checked=false;render();});
+
+/* barra de pedido: aparece tras la portada */
+const cart=$('#cart');
+const heroObs=new IntersectionObserver(es=>{es.forEach(en=>cart.classList.toggle('on',!en.isIntersecting))});
+heroObs.observe($('#inicio'));
+
+/* tarjetas: flechas de teclado */
+$('#cards').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.currentTarget.scrollBy({left:(e.key==='ArrowRight'?1:-1)*e.currentTarget.firstElementChild.offsetWidth,behavior:'smooth'});}});
+$('#cards').tabIndex=0;
+
+/* ---------- la lata vierte sobre el pan ---------- */
+const sec=$('#pan'), stage=$('#stage'), can=$('#can'), bread=$('#bread');
+const stream=$('#stream'), stream2=$('#stream2'), drop=$('#drop'), puddle=$('#puddle'), gloss=$('#gloss');
+const holes=$('#holes');
+let hs='';for(let i=0;i<46;i++){const x=60+((i*73)%210),y=50+((i*37)%80),r=1.2+(i*13%5)*.7;hs+=`<ellipse cx="${x}" cy="${y}" rx="${r*1.6}" ry="${r}"/>`;}holes.innerHTML=hs;
+let G={}, cur=0, target=0, raf=0, t0=performance.now();
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+function layout(){
+  const W=stage.clientWidth,H=stage.clientHeight;
+  const ch=Math.min(H*0.42,W*0.95,420), cw=ch*382/796;
+  can.style.height=ch+'px';can.style.width=cw+'px';can.style.left='0px';can.style.top='0px';
+  const bw=Math.min(ch*0.62,240), bh=bw*200/320, k=bw/320;
+  const fx=Math.min(Math.max(W*0.62,W/2+cw*0.3),W-bw*0.55);       // dónde acaba la boca de la lata
+  const by=H-bh-140, bx=fx-150*k;
+  bread.style.width=bw+'px';bread.style.left=bx+'px';bread.style.top=by+'px';
+  G={W,H,ch,cw,k,
+     x0:W/2+cw/2, y0:Math.max(H*0.24,150),                         // lata de pie, centrada
+     x1:fx-4, y1:Math.min(H*0.5,by-ch*0.28),                         // lata volcando sobre el pan
+     tx:bx+150*k, ty:by+84*k};
+  $('#flow').setAttribute('viewBox',`0 0 ${W} ${H}`);
+  draw();
+}
+function blob(cx,cy,r,t){
+  let d='';const n=48;
+  for(let i=0;i<=n;i++){const a=i/n*Math.PI*2, w=1+0.12*Math.sin(a*3+1)+0.06*Math.sin(a*5+t*.002);const x=cx+Math.cos(a)*r*1.5*w,y=cy+Math.sin(a)*r*w*.8;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}
+  return d+'Z';
+}
+function draw(){
+  const p=cur, now=performance.now();
+  // 0-0.62 se inclina poco a poco · 0.62-0.74 vierte · 0.74-0.92 vuelve a ponerse de pie
+  const up=ease(clamp(p/0.62)), back=ease(clamp((p-0.74)/0.18));
+  const ang=-3+101*up-98*back;
+  const mv=ease(clamp(p/0.45))*(1-back);
+  const px=G.x0+(G.x1-G.x0)*mv, py=G.y0+(G.y1-G.y0)*mv;
+  can.style.transform=`translate(${px-G.cw}px,${py}px) rotate(${ang}deg)`;
+  const flow=clamp((ang-52)/42);                 // cuanto más inclinada, más chorro
+  const sx=px+2, sy=py+3;
+  if(flow>0){
+    const dy=G.ty-sy, len=clamp(flow*2.2);
+    const ey=sy+dy*len, ex=sx+(G.tx-sx)*len, wob=Math.sin(now*.01)*1.2*flow;
+    const d=`M${sx} ${sy} C${sx+6+10*flow} ${sy+12} ${ex+wob} ${ey-dy*.45} ${ex} ${ey}`;
+    stream.setAttribute('d',d);stream2.setAttribute('d',d);
+    stream.setAttribute('stroke-width',(1.2+7*G.k*flow+Math.sin(now*.02)*.3*flow).toFixed(2));
+    stream2.setAttribute('stroke-width',(0.4+1.8*G.k*flow).toFixed(2));
+  } else {stream.setAttribute('d','');stream2.setAttribute('d','');}
+  const fill=clamp((p-0.36)/0.42);                 // se va mojando el pan
+  const r=4+42*Math.sqrt(fill);
+  puddle.setAttribute('d',fill>0?blob(150,84,r,now):'');
+  gloss.setAttribute('rx',fill>0?(r*0.5).toFixed(1):0);gloss.setAttribute('ry',fill>0?(r*0.18).toFixed(1):0);
+  gloss.setAttribute('cx',(150-r*0.4).toFixed(1));gloss.setAttribute('cy',(84-r*0.3).toFixed(1));
+  if(flow>0.25){const f=((now-t0)%800)/800;drop.setAttribute('cx',G.tx+14*G.k);drop.setAttribute('cy',G.ty+f*8);drop.setAttribute('r',(1.8*G.k*(1-f)*flow).toFixed(2));}else drop.setAttribute('r',0);
+  const txt=document.querySelectorAll('.stage .txt p');
+  txt[1].style.opacity=clamp((p-0.8)/0.1);
+  $('#hint').style.opacity=p>0.02?0:1;
+  $('#end').classList.toggle('on',p>0.88);
+}
+/* se reproduce sola (unos 4 s) una sola vez, la primera vez que bajas; nunca al subir */
+const DUR=4200; let played=false, start=0, lastY=scrollY, jumpUntil=0;
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))jumpUntil=performance.now()+1500;});
+function play(){ if(raf) return; start=performance.now()-cur*DUR; played=true; raf=requestAnimationFrame(tick); }
+function tick(now){
+  cur=clamp((now-start)/DUR); draw();
+  raf=cur<1?requestAnimationFrame(tick):0;
+}
+function onScroll(){
+  const y=scrollY, down=y>lastY; lastY=y;
+  if(played||!down||performance.now()<jumpUntil) return;
+  const r=sec.getBoundingClientRect();
+  if(r.top<innerHeight*0.25&&r.bottom>innerHeight*0.6) play();
+}
+const ro=new ResizeObserver(layout);ro.observe(stage);
+addEventListener('scroll',onScroll,{passive:true});
+layout();
+}
 </script>
 </body>
 </html>
