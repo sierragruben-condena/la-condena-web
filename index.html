@@ -87,7 +87,7 @@ h1,h2,h3{margin:0;font-weight:400}
 #can{position:absolute;max-width:none;z-index:2;transform-origin:100% 0;will-change:transform;filter:drop-shadow(0 18px 18px rgba(0,0,0,.5))}
 #bread{position:absolute;z-index:1}
 #flow{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.stage .end{position:absolute;left:0;right:0;bottom:calc(80px + env(safe-area-inset-bottom));text-align:center;z-index:4;opacity:0;transform:translateY(12px);transition:.4s}
+.stage .end{position:absolute;left:0;right:0;bottom:calc(104px + env(safe-area-inset-bottom));text-align:center;z-index:4;opacity:0;transform:translateY(12px);transition:.4s}
 .stage .end.on{opacity:1;transform:none}
 
 /* tienda */
@@ -643,15 +643,19 @@ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
 function layout(){
   const W=stage.clientWidth,H=stage.clientHeight;
-  const ch=Math.min(H*0.42,W*0.95,420), cw=ch*382/796;
+  // la lata siempre empieza debajo del texto (y del aviso «Desliza»), para que no se monten
+  const st=stage.getBoundingClientRect().top, tb=$('.stage .txt').getBoundingClientRect().bottom-st+10;
+  const hint=$('#hint'); hint.style.top=tb+'px';
+  const top=tb+hint.offsetHeight+12, bottomGap=170;                 // hueco abajo para el botón y la barra de pedido
+  const ch=Math.max(120,Math.min(H*0.42,W*0.95,420,(H-bottomGap-top-10)/1.39)), cw=ch*382/796;
   can.style.height=ch+'px';can.style.width=cw+'px';can.style.left='0px';can.style.top='0px';
   const bw=Math.min(ch*0.62,240), bh=bw*200/320, k=bw/320;
   const fx=Math.min(Math.max(W*0.62,W/2+cw*0.3),W-bw*0.55);       // dónde acaba la boca de la lata
-  const by=H-bh-140, bx=fx-150*k;
+  const by=H-bh-bottomGap, bx=fx-150*k;
   bread.style.width=bw+'px';bread.style.left=bx+'px';bread.style.top=by+'px';
   G={W,H,ch,cw,k,
-     x0:W/2+cw/2, y0:Math.max(H*0.24,150),                         // lata de pie, centrada
-     x1:fx-4, y1:Math.min(H*0.5,by-ch*0.28),                         // lata volcando sobre el pan
+     x0:W/2+cw/2, y0:top,                                            // lata de pie, centrada, bajo el texto
+     x1:fx-4, y1:Math.max(top,Math.min(H*0.5,by-ch*0.28)),           // lata volcando sobre el pan
      tx:bx+150*k, ty:by+84*k};
   $('#flow').setAttribute('viewBox',`0 0 ${W} ${H}`);
   draw();
