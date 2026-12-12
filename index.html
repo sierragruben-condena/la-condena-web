@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Condená · Aceite de oliva virgen extra</title>
 <meta name="claude:search" content="Página de venta móvil para un aceite de oliva virgen extra en lata, pensada para quien llega desde Instagram. Se hace scroll y la lata se inclina y vierte aceite sobre una rebanada de pan; luego se eligen latas o packs con botones más y menos y se rellenan los datos de envío en un formulario y el pedido llega por correo. Estilo amarillo lima y negro con fotos reales en blanco y negro, kraft y cal, como una landing de producto o tienda de una sola página.">
-<meta name="description" content="AOVE Cornicabra de cosecha temprana, de Osa de la Vega (Cuenca). Lata de 500 ml 16 € · Pack de 3 latas 45 € + envío 5,92 €. Haz tu pedido en la web.">
+<meta name="description" content="AOVE Cornicabra de cosecha temprana, de Osa de la Vega (Cuenca). Lata de 500 ml 16 € · Pack de 3 latas 45 € + envío 5,90 €. Haz tu pedido en la web.">
 <meta property="og:title" content="La Condená · La temprana. La elegida.">
 <meta property="og:description" content="AOVE Cornicabra de cosecha temprana. Primera cosecha, 2026. Haz tu pedido en la web.">
 <meta property="og:image" content="https://aceitelacondena.es/img/og.jpg">
@@ -250,7 +250,7 @@ footer .links a{min-height:44px;display:inline-flex;align-items:center}
 
 <div class="herobuy">
   <div class="wrap">
-    <div class="precio">Lata 500 ml · 16 €<small>Pack de 3 latas, 45 € + envío 5,92 € · IVA incluido · <a href="#ficha" data-ficha style="color:var(--lima)">Ver ficha del aceite</a></small></div>
+    <div class="precio">Lata 500 ml · 16 €<small>Pack de 3 latas, 45 € + envío 5,90 € · IVA incluido · <a href="#ficha" data-ficha style="color:var(--lima)">Ver ficha del aceite</a></small></div>
     <div class="btns"><a class="btn lima" href="#comprar">Hacer mi pedido</a></div>
   </div>
 </div>
@@ -311,7 +311,7 @@ footer .links a{min-height:44px;display:inline-flex;align-items:center}
         <div class="ph k"><div class="three"><img src="img/lata.png" alt=""><img src="img/lata.png" alt="Tres latas de 500 ml"><img src="img/lata.png" alt=""></div></div>
         <div>
           <h3>Pack de 3</h3>
-          <p class="meta">3 latas · 1,5 litros · envío 5,92 €</p>
+          <p class="meta">3 latas · 1,5 litros · envío 5,90 €</p>
           <p class="pr">45 € <small>IVA incl.</small></p>
           <div class="qty"><button type="button" data-k="pack" data-d="-1" aria-label="Quitar un pack">−</button><output id="q-pack" aria-live="polite">1</output><button type="button" data-k="pack" data-d="1" aria-label="Añadir un pack">+</button></div>
         </div>
@@ -322,7 +322,7 @@ footer .links a{min-height:44px;display:inline-flex;align-items:center}
     </div>
     <div class="aviso" id="aviso"></div>
     <ol class="pasos">
-      <li><b>1</b><span>Elige latas o packs. Los envíos van a partir de un pack de 3 latas y cuestan 5,92 € por pedido.</span></li>
+      <li><b>1</b><span>Elige latas o packs. Los envíos van a partir de un pack de 3 latas y cuestan 5,90 € por pedido.</span></li>
       <li><b>2</b><span>Pulsa «Hacer pedido», pon tus datos y revisa el pedido antes de enviarlo.</span></li>
       <li><b>3</b><span>Te escribimos por WhatsApp o email para confirmar el pedido, el pago y la entrega. La compra se cierra con esa confirmación.</span></li>
     </ol>
@@ -412,7 +412,7 @@ footer .links a{min-height:44px;display:inline-flex;align-items:center}
           <tr><td>Sal</td><td>0 g</td></tr>
         </table>
       </div></details>
-      <details><summary>¿Hacéis envíos?</summary><p>Sí, a toda España a partir de un pack de 3 latas. El envío cuesta 5,92 € por pedido, IVA incluido. Te confirmamos el plazo por WhatsApp o email cuando recibamos tu pedido.</p></details>
+      <details><summary>¿Hacéis envíos?</summary><p>Sí, a toda España a partir de un pack de 3 latas. El envío cuesta 5,90 € por pedido, IVA incluido. Te confirmamos el plazo por WhatsApp o email cuando recibamos tu pedido.</p></details>
       <details><summary>¿Cómo se paga?</summary><p>Por Bizum, transferencia bancaria o en efectivo. Te damos los datos al confirmar el pedido; no se cobra nada al enviar el formulario.</p></details>
       <details><summary>¿Y si solo quiero una lata?</summary><p>Escríbenos igual. Las latas sueltas no se envían, pero te contamos cómo hacerte con ella.</p></details>
       <details><summary>¿Por qué en lata?</summary><p>La lata no deja pasar la luz, que es uno de los enemigos del aceite. Guárdala cerrada, lejos del calor y de los fogones.</p></details>
@@ -490,7 +490,7 @@ footer .links a{min-height:44px;display:inline-flex;align-items:center}
 </div>
 <script>
 {
-const TEL='34611495234', MAIL='pedidos@aceitelacondena.es', P={lata:16,pack:45}, ENV=5.92;
+const TEL='34611495234', MAIL='pedidos@aceitelacondena.es', P={lata:16,pack:45}, ENV=5.9;
 const q={lata:0,pack:1}, VER='B';
 const $=s=>document.querySelector(s);
 const eur=n=>(Math.round(n*100)/100).toLocaleString('es-ES',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €';
@@ -507,7 +507,7 @@ function render(){
   const av=$('#aviso'), envio=q.pack>0;
   if(!tot){av.className='aviso';av.textContent='Tu pedido está vacío. Añade una lata o un pack.';}
   else if(envio){av.className='aviso ok';av.innerHTML='<b>✓ Con envío.</b> Total '+eur(tot)+', IVA y envío ('+eur(ENV)+') incluidos.';}
-  else if(q.lata>=3){av.className='aviso';av.innerHTML='Con 3 latas te sale mejor el pack: <b>45 € en vez de 48 €</b>, y con envío (5,92 €).<br><button type="button" class="btn negro" id="topack">Cambiar 3 latas por un pack</button>';}
+  else if(q.lata>=3){av.className='aviso';av.innerHTML='Con 3 latas te sale mejor el pack: <b>45 € en vez de 48 €</b>, y con envío (5,90 €).<br><button type="button" class="btn negro" id="topack">Cambiar 3 latas por un pack</button>';}
   else{av.className='aviso';av.textContent='Las latas sueltas no se envían. Si quieres envío, añade un pack de 3; si no, escríbenos y lo vemos.';}
   const lines=[];
   if(q.pack) lines.push('• '+q.pack+' × pack de 3 latas ('+eur(q.pack*P.pack)+')');
