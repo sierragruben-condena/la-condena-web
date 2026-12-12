@@ -304,3 +304,7 @@ footer { padding:32px 20px; text-align:center; font-family:Arial,sans-serif; fon
         padding: 0 12px;
     }
 }
+
+/* Textos legales: tablas */
+.seccion table { width:100%; border-collapse:collapse; margin:16px 0; font-size:15px; }
+.seccion th, .seccion td { border:1px solid rgba(244,239,227,.3); padding:8px 10px; text-align:left; vertical-align:top; }
