@@ -500,10 +500,10 @@ render();
 
 
 /* ---------- versión B: datos de envío, el pedido llega por correo ---------- */
-/* Los pedidos se envían por correo con FormSubmit (formsubmit.co), sin servidor propio.
-   El primer pedido manda a MAIL un correo de activación: hay que pulsar el enlace una vez.
-   Para cambiar el correo que recibe los pedidos, cambia MAIL arriba (y vuelve a activar). */
-const API='https://formsubmit.co/ajax/'+MAIL;
+/* Los pedidos se envían por correo con Web3Forms (web3forms.com), sin servidor propio.
+   La clave KEY va ligada al correo aceitelacondena@gmail.com: es pública por diseño.
+   Para cambiar el correo que recibe los pedidos, crea otra clave en web3forms.com con el nuevo correo. */
+const API='https://api.web3forms.com/submit', KEY='07716dee-b47e-43a9-a186-f24e2559e368';
 const sheet=$('#sheet'), F=['nom','tel','mail','dir','cp','loc','prov','not']; let pend={};
 const val=k=>$('#d-'+k).value.trim();
 try{const sv=JSON.parse(localStorage.getItem('lc-datos')||'{}');F.forEach(k=>{if(sv[k]&&k!=='not')$('#d-'+k).value=sv[k]})}catch(e){}
@@ -558,8 +558,8 @@ $('#send').addEventListener('click',async()=>{
   const d=new Date(), p2=n=>String(n).padStart(2,'0');
   const id='LC-'+String(d.getFullYear()).slice(2)+p2(d.getMonth()+1)+p2(d.getDate())+'-'+p2(d.getHours())+p2(d.getMinutes())+'-'+Math.random().toString(36).slice(2,5).toUpperCase();
   const body={
-    _subject:'Nuevo pedido '+id+' · '+eur(tot)+' · '+val('nom'),
-    _template:'table', _captcha:'false', _replyto:val('mail'), _honey:$('#d-web').value,
+    access_key:KEY, subject:'Nuevo pedido '+id+' · '+eur(tot)+' · '+val('nom'),
+    from_name:'Web La Condená', replyto:val('mail'), botcheck:false,
     'Pedido':id,
     'Productos':L.map(l=>l[0]+' ('+eur(l[1])+')').join(' + '),
     'Total (IVA incl.)':eur(tot),
@@ -572,7 +572,7 @@ $('#send').addEventListener('click',async()=>{
   let r=null;
   try{
     if($('#d-web').value) throw new Error('spam');
-    const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),15000);
+    const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),25000);
     const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ctl.signal});
     clearTimeout(to); r=await res.json(); if(!res.ok||String(r.success)!=='true') throw new Error(r&&r.message||'error');
     $('#okid').textContent=id; $('#rev').hidden=true; $('#ok').hidden=false;
