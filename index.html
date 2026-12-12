@@ -167,6 +167,12 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"+";font-size:24px;line-height:1}
 details[open] summary:after{content:"–"}
 details p{margin:0 0 18px;color:#3c3c36;max-width:40em}
+.ficha{margin:0 0 18px;color:#3c3c36;max-width:40em;font-size:15px}
+.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 14px}
+.ficha dt{font-weight:600}.ficha dd{margin:0}
+.ficha table{width:100%;max-width:26em;border-collapse:collapse;margin:4px 0 12px}
+.ficha td{padding:6px 0;border-bottom:1px solid #d6d5c8}.ficha td+td{text-align:right;white-space:nowrap}
+.ficha .sub td:first-child{padding-left:14px}
 
 /* pie */
 footer{background:var(--negro);color:#bdbdb2;padding:48px 0 140px;font-size:15px}
@@ -295,7 +301,7 @@ footer .links a{min-height:44px;display:inline-flex;align-items:center}
         <div class="ph l"><img src="img/lata.png" alt="Una lata de 500 ml"></div>
         <div>
           <h3>Una lata</h3>
-          <p class="meta">500 ml · AOVE Cornicabra</p>
+          <p class="meta">500 ml · AOVE Cornicabra · <a href="#ficha" data-ficha>Ver ficha</a></p>
           <p class="pr">16 € <small>IVA incl.</small></p>
           <div class="qty"><button type="button" data-k="lata" data-d="-1" aria-label="Quitar una lata">−</button><output id="q-lata" aria-live="polite">0</output><button type="button" data-k="lata" data-d="1" aria-label="Añadir una lata">+</button></div>
         </div>
@@ -386,6 +392,26 @@ footer .links a{min-height:44px;display:inline-flex;align-items:center}
   <div class="wrap">
     <h2 class="h2">Dudas rápidas</h2>
     <div style="margin-top:20px">
+      <details id="ficha"><summary>Ficha del aceite e información nutricional</summary><div class="ficha">
+        <dl>
+          <dt>Denominación</dt><dd>Aceite de oliva virgen extra. Aceite de oliva de categoría superior obtenido directamente de aceitunas y solo mediante procedimientos mecánicos.</dd>
+          <dt>Origen</dt><dd>España (Osa de la Vega, Cuenca, Castilla-La Mancha).</dd>
+          <dt>Variedad</dt><dd>Cornicabra. Cosecha temprana 2026/27, extracción en frío.</dd>
+          <dt>Cantidad neta</dt><dd>500 ml.</dd>
+          <dt>Conservación</dt><dd>Guardar cerrada, en lugar fresco y protegida del calor.</dd>
+          <!--ENVASADOR-->
+        </dl>
+        <table aria-label="Información nutricional por 100 g">
+          <tr><td colspan="2"><b>Información nutricional por 100 g</b> (valores medios)</td></tr>
+          <tr><td>Valor energético</td><td>3700 kJ / 900 kcal</td></tr>
+          <tr><td>Grasas</td><td>100 g</td></tr>
+          <tr class="sub"><td>de las cuales saturadas</td><td>14 g</td></tr>
+          <tr><td>Hidratos de carbono</td><td>0 g</td></tr>
+          <tr class="sub"><td>de los cuales azúcares</td><td>0 g</td></tr>
+          <tr><td>Proteínas</td><td>0 g</td></tr>
+          <tr><td>Sal</td><td>0 g</td></tr>
+        </table>
+      </div></details>
       <details><summary>¿Hacéis envíos?</summary><p>Sí, a toda España a partir de un pack de 3 latas. El envío cuesta 5,92 € por pedido, IVA incluido. Te confirmamos el plazo por WhatsApp o email cuando recibamos tu pedido.</p></details>
       <details><summary>¿Cómo se paga?</summary><p>Por Bizum, transferencia bancaria o en efectivo. Te damos los datos al confirmar el pedido; no se cobra nada al enviar el formulario.</p></details>
       <details><summary>¿Y si solo quiero una lata?</summary><p>Escríbenos igual. Las latas sueltas no se envían, pero te contamos cómo hacerte con ella.</p></details>
@@ -504,6 +530,7 @@ document.addEventListener('click',e=>{
   if(n){const c=$('#cards');c.scrollBy({left:+n.dataset.dir*c.firstElementChild.offsetWidth,behavior:'smooth'});}
 });
 $('#regalo').addEventListener('change',render);
+document.querySelectorAll('[data-ficha]').forEach(a=>a.addEventListener('click',()=>{$('#ficha').open=true;}));
 render();
 
 
