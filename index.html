@@ -250,7 +250,7 @@ footer .links a{min-height:44px;display:inline-flex;align-items:center}
 
 <div class="herobuy">
   <div class="wrap">
-    <div class="precio">Lata 500 ml · 16 €<small>Pack de 3 latas, 45 € + envío 5,92 € · IVA incluido</small></div>
+    <div class="precio">Lata 500 ml · 16 €<small>Pack de 3 latas, 45 € + envío 5,92 € · IVA incluido · <a href="#ficha" data-ficha style="color:var(--lima)">Ver ficha del aceite</a></small></div>
     <div class="btns"><a class="btn lima" href="#comprar">Hacer mi pedido</a></div>
   </div>
 </div>
@@ -530,7 +530,12 @@ document.addEventListener('click',e=>{
   if(n){const c=$('#cards');c.scrollBy({left:+n.dataset.dir*c.firstElementChild.offsetWidth,behavior:'smooth'});}
 });
 $('#regalo').addEventListener('change',render);
-document.querySelectorAll('[data-ficha]').forEach(a=>a.addEventListener('click',()=>{$('#ficha').open=true;}));
+/* ficha del aceite: abre el desplegable y llega hasta él aunque las fotos de más arriba terminen de cargar por el camino */
+document.querySelectorAll('[data-ficha]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();const f=$('#ficha');f.open=true;f.scrollIntoView({behavior:'smooth',block:'start'});
+  let n=0;const fix=()=>{const t=f.getBoundingClientRect().top;if(Math.abs(t-100)>30)f.scrollIntoView({block:'start'});if(++n<4)setTimeout(fix,500);};
+  setTimeout(fix,900);
+}));
 render();
 
 
