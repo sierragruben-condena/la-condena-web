@@ -342,12 +342,9 @@ footer .links a{min-height:44px;display:inline-flex;align-items:center}
         </div>
       </article>
     </div>
-    <div class="opts">
-      <label class="chk"><input type="checkbox" id="regalo"> Es para regalar</label>
-    </div>
     <div class="aviso" id="aviso"></div>
     <ol class="pasos">
-      <li><b>1</b><span>Elige latas o packs. Hay envío a partir de 3 latas (sueltas o en pack). Su coste depende de cuántas latas pidas y te lo confirmamos antes de pagar. Si no quieres envío, te lo entregamos en persona.</span></li>
+      <li><b>1</b><span>Elige latas o packs. Enviamos a domicilio cualquier pedido, desde 1 lata. El coste del envío depende de cuántas latas pidas y te lo confirmamos antes de pagar. Si no quieres envío, alguien de La Condená se pondrá en contacto contigo para acordar la entrega.</span></li>
       <li><b>2</b><span>Pulsa «Hacer pedido», pon tus datos y revisa el pedido antes de enviarlo.</span></li>
       <li><b>3</b><span>Te escribimos por WhatsApp o email para confirmar el pedido, el pago y la entrega. La compra se cierra con esa confirmación.</span></li>
     </ol>
@@ -406,7 +403,7 @@ footer .links a{min-height:44px;display:inline-flex;align-items:center}
   <div class="wrap duo">
     <div>
       <h2 class="h2">Primera cosecha, primera Navidad</h2>
-      <p class="lead">El pack de 3 latas viaja en su caja kraft con el rostro que llora aceite. Para la mesa de casa, para la cesta o para quien se lo merece. Marca «Es para regalar» y te lo preparamos.</p>
+      <p class="lead">El pack de 3 latas viaja en su caja kraft con el rostro que llora aceite. Para la mesa de casa, para la cesta o para quien se lo merece. Si es para regalar, dínoslo en las notas del pedido y te lo preparamos.</p>
       <a class="btn negro" href="#comprar" data-add="pack">Añadir un pack</a>
     </div>
     <img src="img/arbol.jpg" alt="Árbol de Navidad hecho con cajas kraft y latas de La Condená ante una pared encalada" loading="lazy">
@@ -437,9 +434,9 @@ footer .links a{min-height:44px;display:inline-flex;align-items:center}
           <tr><td>Sal</td><td>0 g</td></tr>
         </table>
       </div></details>
-      <details><summary>¿Hacéis envíos?</summary><p>Sí, a toda España a partir de 3 latas, sueltas o en pack. Si no quieres envío, te lo entregamos en persona. El coste del envío depende de cuántas latas pidas: te lo confirmamos, junto con el plazo, por WhatsApp o email cuando recibamos tu pedido.</p></details>
+      <details><summary>¿Hacéis envíos?</summary><p>Sí, a toda España y desde 1 lata, suelta o en pack. Si no quieres envío, alguien de La Condená se pondrá en contacto contigo para acordar la entrega. El coste del envío depende de cuántas latas pidas: te lo confirmamos, junto con el plazo, por WhatsApp o email cuando recibamos tu pedido.</p></details>
       <details><summary>¿Cómo se paga?</summary><p>Por Bizum, transferencia bancaria o en efectivo. Te damos los datos al confirmar el pedido; no se cobra nada al enviar el formulario.</p></details>
-      <details><summary>¿Y si solo quiero una lata?</summary><p>Escríbenos igual. Las latas sueltas no se envían, pero te contamos cómo hacerte con ella.</p></details>
+      <details><summary>¿Y si solo quiero una lata?</summary><p>También te la enviamos. Haz el pedido con 1 lata y marca «Quiero ENVÍO a domicilio»; si prefieres no recibirla por envío, nos pondremos en contacto contigo para acordar la entrega.</p></details>
       <details><summary>¿Por qué en lata?</summary><p>La lata no deja pasar la luz, que es uno de los enemigos del aceite. Guárdala cerrada, lejos del calor y de los fogones.</p></details>
       <details><summary>¿Qué significa «cosecha temprana»?</summary><p>Que la aceituna se recoge verde, al principio de la campaña. Sale menos aceite por kilo, pero más verde, más aromático y con más amargor y picor.</p></details>
     </div>
@@ -519,8 +516,8 @@ footer .links a{min-height:44px;display:inline-flex;align-items:center}
 {
 const TEL='34611495234', MAIL='pedidos@aceitelacondena.es', P={lata:16,pack:45};
 const q={lata:0,pack:1,env:true}, VER='B';
-const MSG_SUELTAS='Las latas sueltas no se envían. Si quieres envío, añade un mínimo de 3 latas; si no, nos pondremos en contacto contigo para entregarlas en persona.', MSG_SIN_ENVIO='Al no seleccionar la opción de ENVÍO, nos pondremos en contacto contigo para entregarlo en persona.';
-const nLatas=()=>q.lata+3*q.pack, conEnvio=()=>nLatas()>=3&&q.env, msgSinEnvio=()=>nLatas()<3?MSG_SUELTAS:MSG_SIN_ENVIO;
+const MSG_SIN_ENVIO='Al no seleccionar la opción de ENVÍO, alguien de La Condená se pondrá en contacto contigo para acordar cómo te entregamos el pedido.';
+const nLatas=()=>q.lata+3*q.pack, conEnvio=()=>nLatas()>0&&q.env, msgSinEnvio=()=>MSG_SIN_ENVIO;
 const $=s=>document.querySelector(s);
 const masEnv=(t,e)=>t+(e?' + envío':'');
 const eur=n=>(Math.round(n*100)/100).toLocaleString('es-ES',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €';
@@ -536,14 +533,12 @@ function render(){
   $('#sumtxt').textContent=parts.length?parts.join(' + '):'Elige latas o un pack';
   const av=$('#aviso'), envio=conEnvio();
   if(!tot){av.className='aviso';av.textContent='Tu pedido está vacío. Añade una lata o un pack.';}
-  else if(nLatas()<3){av.className='aviso rojo';av.textContent=MSG_SUELTAS;}
-  else{av.className='aviso ok';av.innerHTML='<b>✓ Puede ir con envío.</b> Total '+masEnv(eur(tot),envio)+', IVA incluido. El envío lo eliges al poner tus datos; su coste depende de cuántas latas pidas y te lo confirmamos antes de pagar.'+(q.lata>=3?'<br>Con 3 latas sueltas te sale mejor el pack: <b>45 € en vez de 48 €</b>.<br><button type="button" class="btn negro" id="topack">Cambiar 3 latas por un pack</button>':'');}
+  else{av.className='aviso ok';av.innerHTML='<b>✓ Puede ir con envío a domicilio.</b> Total '+masEnv(eur(tot),envio)+', IVA incluido. El envío lo eliges al poner tus datos; su coste depende de cuántas latas pidas y te lo confirmamos antes de pagar.'+(q.lata>=3?'<br>Con 3 latas sueltas te sale mejor el pack: <b>45 € en vez de 48 €</b>.<br><button type="button" class="btn negro" id="topack">Cambiar 3 latas por un pack</button>':'');}
   const lines=[];
   if(q.pack) lines.push('• '+q.pack+' × pack de 3 latas ('+eur(q.pack*P.pack)+')');
   if(q.lata) lines.push('• '+q.lata+' × lata de 500 ml ('+eur(q.lata*P.lata)+')');
   if(envio) lines.push('• Envío (según el número de latas)');
   let msg='Hola, quiero hacer un pedido de La Condená:\n'+lines.join('\n')+'\nTotal: '+masEnv(eur(tot),envio)+' (IVA incl.)';
-  if($('#regalo').checked) msg+='\nEs para regalar 🎁';
   msg+=envio?'\nEnvío a (código postal):':'\n¿Cómo puedo recogerlo?';
   msg+='\n\n(Pedido desde la web de Instagram · '+VER+')';
   const wa=$('#wa');
@@ -558,7 +553,6 @@ document.addEventListener('click',e=>{
   const n=e.target.closest('.nav2 button');
   if(n){const c=$('#cards');c.scrollBy({left:+n.dataset.dir*c.firstElementChild.offsetWidth,behavior:'smooth'});}
 });
-$('#regalo').addEventListener('change',render);
 /* ficha del aceite: abre el desplegable y llega hasta él aunque las fotos de más arriba terminen de cargar por el camino */
 document.querySelectorAll('[data-ficha]').forEach(a=>a.addEventListener('click',e=>{
   e.preventDefault();const f=$('#ficha');f.open=true;f.scrollIntoView({behavior:'smooth',block:'start'});
@@ -579,7 +573,7 @@ const sheet=$('#sheet'), F=['nom','tel','mail','dir','cp','loc','prov','not']; l
 const val=k=>$('#d-'+k).value.trim();
 try{const sv=JSON.parse(localStorage.getItem('lc-datos')||'{}');F.forEach(k=>{if(sv[k]&&k!=='not')$('#d-'+k).value=sv[k]})}catch(e){}
 function lineas(){const L=[];if(q.pack)L.push([q.pack+' × pack de 3 latas',q.pack*P.pack]);if(q.lata)L.push([q.lata+' × lata de 500 ml',q.lata*P.lata]);return L;}
-function envioUI(){const e=conEnvio();$('#env-opt').hidden=nLatas()<3;$('#d-env').checked=q.env;$('#envio-f').hidden=!e;$('#sin-envio').hidden=e;$('#sin-envio').textContent=msgSinEnvio();}
+function envioUI(){const e=conEnvio();$('#env-opt').hidden=false;$('#d-env').checked=q.env;$('#envio-f').hidden=!e;$('#sin-envio').hidden=e;$('#sin-envio').textContent=msgSinEnvio();}
 function abrir(){
   envioUI();
   $('#fdat').hidden=false; $('#rev').hidden=true; $('#ok').hidden=true; $('#st1').className='on'; $('#st2').className=''; $('#st3').className='';
@@ -603,23 +597,20 @@ $('#fdat').addEventListener('submit',e=>{
   try{const o={};F.forEach(k=>o[k]=val(k));localStorage.setItem('lc-datos',JSON.stringify(o));}catch(err){}
   const L=lineas(), tot=L.reduce((a,l)=>a+l[1],0), esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   $('#res').innerHTML=L.map(l=>`<div class="l"><span>${l[0]}</span><span>${eur(l[1])}</span></div>`).join('')+(envio?`<div class="l"><span>Envío</span><span>Según nº de latas</span></div>`:'')+`<div class="l"><span>Total (IVA incl.)</span><span>${masEnv(eur(tot),envio)}</span></div>`;
-  const regalo=$('#regalo').checked;
   let dat=val('nom')+' · '+val('tel');
   if(envio) dat+='\n'+val('dir')+'\n'+val('cp')+' '+val('loc')+' ('+val('prov')+')';
-  if(regalo) dat+='\nEs para regalar 🎁';
   if(val('mail')) dat+='\n'+val('mail');
   if(val('not')) dat+='\nNotas: '+val('not');
-  dat+=envio?'\nEnvío: te confirmamos su coste y el plazo por WhatsApp o email antes de pagar.':'\nEntrega en persona: nos pondremos en contacto contigo.';
+  dat+=envio?'\nEnvío: te confirmamos su coste y el plazo por WhatsApp o email antes de pagar.':'\nSin envío: alguien de La Condená se pondrá en contacto contigo para acordar la entrega.';
   $('#dat').textContent=dat;
   $('#rev-aviso').hidden=envio; $('#rev-aviso').textContent=msgSinEnvio();
   let msg='Hola, quiero hacer un pedido de La Condená:\n'+L.map(l=>'• '+l[0]+' ('+eur(l[1])+')').join('\n')+(envio?'\n• Envío (según el número de latas)':'')+'\nTotal: '+masEnv(eur(tot),envio)+' (IVA incl.)';
   msg+='\n\nNombre: '+val('nom')+'\nTeléfono: '+val('tel')+'\nCorreo: '+val('mail');
   if(envio) msg+='\nDirección: '+val('dir')+'\nCP y localidad: '+val('cp')+' '+val('loc')+'\nProvincia: '+val('prov');
-  else msg+='\nSin envío: entrega en persona.';
-  if(regalo) msg+='\nEs para regalar 🎁';
+  else msg+='\nSin envío: contactadme para acordar la entrega.';
   if(val('not')) msg+='\nNotas: '+val('not');
   msg+='\n\n(Pedido desde aceitelacondena.es)';
-  pend={msg,envio,regalo};
+  pend={msg,envio};
   $('#fdat').hidden=true; $('#rev').hidden=false; $('#st1').className=''; $('#st2').className='on';
   void esc;
 });
@@ -637,10 +628,9 @@ $('#send').addEventListener('click',async()=>{
     'Productos':L.map(l=>l[0]+' ('+eur(l[1])+')').join(' + '),
     'Total (IVA incl.)':masEnv(eur(tot),envio),
     'Nombre':val('nom'), 'Teléfono':val('tel'), 'Correo':val('mail'),
-    'Envío':envio?'Sí (coste según el número de latas: confírmaselo al cliente)':'No: entrega en persona',
-    'Dirección':envio?val('dir'):(nLatas()<3?'Sin envío (menos de 3 latas): entrega en persona':'Sin envío (no lo ha marcado): entrega en persona'),
+    'Envío':envio?'Sí (coste según el número de latas: confírmaselo al cliente)':'No: contactar con el cliente para acordar la entrega',
+    'Dirección':envio?val('dir'):'Sin envío (no lo ha marcado): contactar con el cliente para acordar la entrega',
     'Código postal':envio?val('cp'):'', 'Localidad':envio?val('loc'):'', 'Provincia':envio?val('prov'):'',
-    'Es para regalar':pend.regalo?'Sí':'No',
     'Notas':val('not')||'—',
     'Condiciones y privacidad':'Leídas', 'Origen':'aceitelacondena.es'};
   let r=null;
@@ -651,8 +641,8 @@ $('#send').addEventListener('click',async()=>{
     clearTimeout(to); r=await res.json(); if(!res.ok||String(r.success)!=='true') throw new Error(r&&r.message||'error');
     /* el correo ya ha salido: guardamos también el pedido en Airtable. Si falla, el pedido no se pierde (está en el correo). */
     try{
-      const dir=envio?val('dir')+'\n'+val('cp')+' '+val('loc')+' ('+val('prov')+')':'Sin envío: entrega en persona';
-      const nota='Pedido web '+id+' · Total '+masEnv(eur(tot),envio)+'\nEs para regalar: '+(pend.regalo?'Sí':'No')+(val('not')?'\nNotas del cliente: '+val('not'):'');
+      const dir=envio?val('dir')+'\n'+val('cp')+' '+val('loc')+' ('+val('prov')+')':'Sin envío: contactar para acordar la entrega';
+      const nota='Pedido web '+id+' · Total '+masEnv(eur(tot),envio)+(val('not')?'\nNotas del cliente: '+val('not'):'');
       fetch(AIRTABLE,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({
         pedido:id, fecha:d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),
         nombre:val('nom'), telefono:val('tel'), correo:val('mail'), direccion:dir, nota,
@@ -665,7 +655,7 @@ $('#send').addEventListener('click',async()=>{
     se.innerHTML='No hemos podido enviar el pedido. Para no perderlo, mándanoslo por correo a <b>'+MAIL+'</b>:<br><a class="btn lima" style="margin-top:8px" href="'+mt+'">Enviar por correo</a>';
   }finally{btn.disabled=false; btn.textContent='Enviar pedido';}
 });
-$('#okx').addEventListener('click',()=>{cerrar();q.lata=0;q.pack=1;q.env=true;$('#regalo').checked=false;render();});
+$('#okx').addEventListener('click',()=>{cerrar();q.lata=0;q.pack=1;q.env=true;render();});
 
 /* barra de pedido: aparece tras la portada */
 const cart=$('#cart');
