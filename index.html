@@ -836,7 +836,7 @@ function onScroll(){
 // con «reducir movimiento» se muestra la escena ya terminada, sin animar
 if(reduce.matches){cur=1;played=true;}
 /* ---------- la lata de la portada baja con el scroll, dando vueltas, hasta el pan ---------- */
-// mientras bajas, la lata de la portada viaja (girando dos vueltas para enseñar toda la etiqueta)
+// mientras bajas, la lata de la portada viaja (girando una vuelta para enseñar toda la etiqueta)
 // hasta el sitio de la lata de la escena del pan; al llegar se cambia por esa y empieza a verter
 const hero=$('.hero'), himg=$('.canbox img'), via=document.createElement('div');
 via.className='l3';via.id='viaje';via.setAttribute('aria-hidden','true');
@@ -858,7 +858,7 @@ function viaje(){
   const h=VJ.sh+(G.ch-VJ.sh)*p, x=VJ.sx+(ex-VJ.sx)*p, y=VJ.sy+(ey-VJ.sy)*p;
   via.style.setProperty('--mm',(h/159.5).toFixed(4)+'px');
   via.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(o.ang*e).toFixed(2)}deg)`;
-  girarLata(V,-720*e);
+  girarLata(V,-360*e);
 }
 if(!reduce.matches){
   const im=new Image();
