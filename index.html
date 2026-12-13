@@ -283,31 +283,30 @@ footer .links a{min-height:44px;display:inline-flex;align-items:center}
     <div class="txt"><p>Abre la lata, que se manche el pan.</p><p>Luego hablamos.</p></div>
     <svg id="bread" viewBox="0 0 320 200" aria-hidden="true">
       <defs>
-        <radialGradient id="crumb" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#f3e3bf"/><stop offset=".7" stop-color="#e6cc98"/><stop offset="1" stop-color="#cfa96a"/></radialGradient>
-        <linearGradient id="crust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8692e"/><stop offset="1" stop-color="#6a3a14"/></linearGradient>
-        <radialGradient id="oilg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f6f47a" stop-opacity=".92"/><stop offset=".55" stop-color="#d2c821" stop-opacity=".8"/><stop offset="1" stop-color="#9c8d10" stop-opacity=".62"/></radialGradient>
-        <radialGradient id="soakg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#a8861c" stop-opacity=".55"/><stop offset=".75" stop-color="#b8922e" stop-opacity=".35"/><stop offset="1" stop-color="#c9a24a" stop-opacity="0"/></radialGradient>
-        <clipPath id="sliceClip"><path id="sliceTop" d="M28 92C22 58 60 30 112 26c40-3 62 8 96 4 46-5 92 18 88 58-3 30-38 50-92 56-46 5-70-2-110 2-44 4-71-20-76-54z"/></clipPath>
+        <!-- aceite de oliva: verde dorado, translúcido -->
+        <radialGradient id="oilg" cx="45%" cy="40%" r="62%"><stop offset="0" stop-color="#e4dc86"/><stop offset=".6" stop-color="#cfc25a"/><stop offset=".9" stop-color="#ad9f30"/><stop offset="1" stop-color="#8f8420"/></radialGradient>
+        <radialGradient id="soakg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#b08436"/><stop offset=".7" stop-color="#c0934a" stop-opacity=".75"/><stop offset="1" stop-color="#d6b072" stop-opacity="0"/></radialGradient>
+        <radialGradient id="glossg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffbe0" stop-opacity=".9"/><stop offset=".45" stop-color="#f4f2b0" stop-opacity=".45"/><stop offset="1" stop-color="#e8e890" stop-opacity="0"/></radialGradient>
+        <clipPath id="sliceClip"><path d="M36 90C32 62 64 38 108 33c22-3 38 3 58 2 16-1 28-5 46-3 44 4 78 24 76 54-1 12-6 22-18 30-18 12-44 18-70 21-26 3-46-1-70 0-18 1-34 2-48-4C49 126 39 110 36 90z"/></clipPath>
       </defs>
-      <ellipse cx="164" cy="176" rx="150" ry="18" fill="#000" opacity=".45"/>
-      <path d="M28 108C22 74 60 46 112 42c40-3 62 8 96 4 46-5 92 18 88 58-3 30-38 50-92 56-46 5-70-2-110 2-44 4-71-20-76-54z" fill="url(#crust)"/>
-      <use href="#sliceTop" fill="url(#crust)"/>
-      <path d="M38 92C34 64 66 40 112 36c40-3 62 8 96 4 40-4 80 16 77 50-3 26-34 43-82 48-46 5-70-2-110 2-38 3-61-16-55-48z" fill="url(#crumb)"/>
-      <g id="holes" fill="#c79d5e" opacity=".55"></g>
+      <image href="img/pan.webp" x="0" y="0" width="320" height="200"/>
       <g clip-path="url(#sliceClip)">
-        <path id="soak" fill="url(#soakg)" d=""/>
-        <path id="puddle" fill="url(#oilg)" d=""/>
-        <ellipse id="gloss" cx="150" cy="84" rx="0" ry="0" fill="#fffde0" opacity=".55"/>
-        <ellipse id="sheen" cx="150" cy="84" rx="0" ry="0" fill="#fff" opacity="0"/>
+        <path id="soak" fill="url(#soakg)" d="" style="mix-blend-mode:multiply"/>
+        <path id="puddle" fill="url(#oilg)" d="" style="mix-blend-mode:multiply"/>
+        <path id="film" fill="#d8d24c" opacity=".16" d=""/>
+        <path id="rim" fill="none" stroke="#6d6a10" stroke-width=".8" opacity=".5" d=""/>
+        <g id="spec" fill="#fffdf0"></g>
+        <ellipse id="gloss" cx="150" cy="84" rx="0" ry="0" fill="url(#glossg)"/>
+        <ellipse id="sheen" cx="150" cy="84" rx="0" ry="0" fill="url(#glossg)" opacity="0"/>
       </g>
     </svg>
     <div id="glow" aria-hidden="true"></div>
     <div id="can" class="l3" aria-hidden="true"></div>
     <svg id="flow" aria-hidden="true">
-      <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9f9a0e"/><stop offset=".38" stop-color="#eef25a"/><stop offset=".55" stop-color="#f7f9a0"/><stop offset="1" stop-color="#a39a0d"/></linearGradient></defs>
-      <path id="stream" fill="url(#sg)" d=""/>
-      <path id="stream2" fill="none" stroke="#fffde0" stroke-linecap="round" opacity=".55" d=""/>
-      <g id="drops" fill="#e4e83a"></g>
+      <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3f4407" stop-opacity=".8"/><stop offset=".12" stop-color="#7c7f14" stop-opacity=".9"/><stop offset=".32" stop-color="#b3aa2c"/><stop offset=".5" stop-color="#cbc24c"/><stop offset=".7" stop-color="#a49b22"/><stop offset=".86" stop-color="#cdc95c" stop-opacity=".95"/><stop offset="1" stop-color="#474b08" stop-opacity=".8"/></linearGradient></defs>
+      <path id="stream" fill="url(#sg)" opacity=".94" d=""/>
+      <path id="stream2" fill="none" stroke="#fffbe2" stroke-linecap="round" opacity=".5" d=""/>
+      <g id="drops" fill="#b3ac2a"></g>
     </svg>
     <p class="hint" id="hint">Desliza con el dedo <b style="display:inline-block">↓</b></p>
     <div class="end" id="end"><a class="btn lima" href="#comprar">Quiero mi lata</a></div>
@@ -710,9 +709,9 @@ function girarLata(L,th){
 
 /* ---------- la lata vierte sobre el pan ---------- */
 const sec=$('#pan'), stage=$('#stage'), can=$('#can'), bread=$('#bread'), glow=$('#glow');
-const stream=$('#stream'), stream2=$('#stream2'), drops=$('#drops'), puddle=$('#puddle'), soak=$('#soak'), gloss=$('#gloss'), sheen=$('#sheen');
-const holes=$('#holes'), LC=crearLata(can,false); girarLata(LC,0);
-let hs='';for(let i=0;i<46;i++){const x=60+((i*73)%210),y=50+((i*37)%80),r=1.2+(i*13%5)*.7;hs+=`<ellipse cx="${x}" cy="${y}" rx="${r*1.6}" ry="${r}"/>`;}holes.innerHTML=hs;
+const stream=$('#stream'), stream2=$('#stream2'), drops=$('#drops'), puddle=$('#puddle'), soak=$('#soak'), gloss=$('#gloss'), sheen=$('#sheen'), film=$('#film'), rim=$('#rim');
+const LC=crearLata(can,false); girarLata(LC,0);
+const spec=$('#spec');spec.innerHTML='<ellipse/><ellipse/><ellipse/>';const SP=[...spec.children];
 // 5 salpicaduras + 2 gotas finales
 let ds='';for(let i=0;i<7;i++)ds+='<ellipse rx="0" ry="0"/>';drops.innerHTML=ds;const D=[...drops.children];
 let G={}, cur=0, raf=0;
@@ -781,7 +780,7 @@ function draw(now){
   const front=clamp((p-G.pA)/0.05)**1.6, tail=clamp((p-G.pB)/0.05)**1.8;
   const hit=front>=1&&tail<0.05;
   if(G.pA>=0&&front>0&&tail<1){
-    const w0=(3+17*k)*Math.max(o.flow,0.3);
+    const w0=(3.5+19*k)*Math.max(o.flow,0.3);
     const s=streamPath(sx,sy,tail,front,w0,now);
     stream.setAttribute('d',s.d);stream2.setAttribute('d',s.hl);stream2.setAttribute('stroke-width',(0.5+1.6*k*o.flow).toFixed(2));
   } else {stream.setAttribute('d','');stream2.setAttribute('d','');}
@@ -801,11 +800,16 @@ function draw(now){
   // el pan se va empapando según el aceite que ha caído
   const fill=G.cum[Math.round(clamp(p-0.02)*G.N)]/G.tot, f=Math.sqrt(fill);
   const soakT=clamp((p-G.pA)/(1-G.pA));
-  const r=3+40*f, rs=r*(1.15+0.35*soakT);
-  puddle.setAttribute('d',fill>0?blob(150,84,r,f*2.2):'');
+  const r=3+40*f, rs=r*(1.25+0.45*soakT);
+  const pd=fill>0?blob(150,84,r,f*2.2):'';
+  puddle.setAttribute('d',pd);rim.setAttribute('d',pd);film.setAttribute('d',fill>0?blob(149,83,r*0.86,f*2.2+.4):'');
   soak.setAttribute('d',fill>0?blob(150,86,rs,1.3+f*1.7,1.55):'');
-  gloss.setAttribute('rx',fill>0?(r*0.5).toFixed(1):0);gloss.setAttribute('ry',fill>0?(r*0.16).toFixed(1):0);
+  gloss.setAttribute('rx',fill>0?(r*0.62).toFixed(1):0);gloss.setAttribute('ry',fill>0?(r*0.2).toFixed(1):0);
   gloss.setAttribute('cx',(150-r*0.45).toFixed(1));gloss.setAttribute('cy',(84-r*0.32).toFixed(1));
+  // reflejos de luz sobre el aceite
+  [[0.38,-0.34,0.16,0.07,.85],[0.52,0.12,0.07,0.04,.6],[-0.48,0.22,0.05,0.03,.5]].forEach(([dx,dy,a,b,o],i)=>{
+    const e=SP[i];e.setAttribute('cx',(150+r*dx).toFixed(1));e.setAttribute('cy',(84+r*dy).toFixed(1));
+    e.setAttribute('rx',fill>0?(r*a).toFixed(2):0);e.setAttribute('ry',fill>0?(r*b).toFixed(2):0);e.setAttribute('opacity',(o*clamp(r/14)).toFixed(2));});
   // al final, un destello cruza la mancha
   const sh=clamp((p-0.84)/0.16);
   sheen.setAttribute('opacity',(Math.sin(Math.PI*sh)*0.45).toFixed(2));
