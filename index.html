@@ -85,6 +85,19 @@ h1,h2,h3{margin:0;font-weight:400}
 .stage .hint b{display:block;font-size:20px;animation:bob 1.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
 #can{position:absolute;max-width:none;z-index:2;transform-origin:100% 0;will-change:transform;filter:drop-shadow(0 18px 18px rgba(0,0,0,.5))}
+/* lata en 3D (rectangular, 76,3 × 49,7 × 159,5 mm, esquinas redondeadas) con la etiqueta completa */
+.l3{position:absolute;left:0;top:0;width:calc(var(--mm,2px)*76.3);height:calc(var(--mm,2px)*159.5);perspective:calc(var(--mm,2px)*900);pointer-events:none}
+.l3 .bx{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.l3 .f{position:absolute;top:0;left:50%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:url(img/etiqueta-lata.webp) repeat-x;background-size:calc(var(--mm,2px)*238.9) 100%}
+.l3 .f::before,.l3 .f::after{content:"";position:absolute;inset:0}
+.l3 .f::before{background:rgba(0,0,0,var(--d,0))}
+.l3 .f::after{background:rgba(255,250,225,var(--s,0))}
+.l3 .sh{position:absolute;left:8%;right:8%;top:6%;bottom:-3%;border-radius:12%/6%;background:rgba(0,0,0,.36);filter:blur(14px);will-change:transform}
+#viaje{z-index:25;transform-origin:100% 0;will-change:transform;display:none;animation:flo3 5s ease-in-out infinite}
+@keyframes flo3{50%{translate:0 calc(var(--fa,1)*-10px)}}
+.hero.viaje .canbox img{visibility:hidden;animation:none}
+.hero.viaje .tag{z-index:26}
+.hero.viaje .canbox:after{opacity:var(--sa,1)}
 #bread{position:absolute;z-index:1}
 #glow{position:absolute;z-index:0;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,206,110,.30),rgba(232,240,90,.10) 55%,transparent);opacity:0;will-change:opacity}
 .stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -289,7 +302,7 @@ footer .links a{min-height:44px;display:inline-flex;align-items:center}
       </g>
     </svg>
     <div id="glow" aria-hidden="true"></div>
-    <img id="can" src="img/lata.webp" alt="">
+    <div id="can" class="l3" aria-hidden="true"></div>
     <svg id="flow" aria-hidden="true">
       <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9f9a0e"/><stop offset=".38" stop-color="#eef25a"/><stop offset=".55" stop-color="#f7f9a0"/><stop offset="1" stop-color="#a39a0d"/></linearGradient></defs>
       <path id="stream" fill="url(#sg)" d=""/>
@@ -660,10 +673,45 @@ heroObs.observe($('#inicio'));
 $('#cards').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.currentTarget.scrollBy({left:(e.key==='ArrowRight'?1:-1)*e.currentTarget.firstElementChild.offsetWidth,behavior:'smooth'});}});
 $('#cards').tabIndex=0;
 
+/* ---------- lata en 3D: caras planas + esquinas redondeadas en tiras ---------- */
+// medidas reales (ficha del bote 74/163): 76,3 × 49,7 × 159,5 mm. La etiqueta mide 238,9 mm,
+// justo el contorno con esquinas de radio 7,6 mm. U0 = punto de la etiqueta que va en el centro del frente.
+const LW=76.3, LD=49.7, LR=7.6, LBL=238.9, U0=155.4, NC=10;
+function crearLata(el,sombra){
+  el.innerHTML=(sombra?'<div class="sh"></div>':'')+'<div class="bx"></div>';
+  const bx=el.lastChild, F=[], hw=LW/2-LR, hd=LD/2-LR, arc=Math.PI*LR/2;
+  // recorrido del contorno empezando en el centro del frente y yendo hacia la derecha
+  // cara plana: ['p', ángulo, centro x, centro z, ancho] · esquina: ['c', ángulo inicial, centro x, centro z]
+  const segs=[['p',0,hw/2,LD/2,hw],['c',0,hw,hd],['p',90,LW/2,0,2*hd],['c',90,hw,-hd],['p',180,0,-LD/2,2*hw],
+              ['c',180,-hw,-hd],['p',270,-LW/2,0,2*hd],['c',270,-hw,hd],['p',0,-hw/2,LD/2,hw]];
+  let s=0;
+  const add=(w,cx,cz,a,u)=>{const f=document.createElement('div');f.className='f';const W=w+0.15,m='var(--mm,2px)';
+    f.style.width=`calc(${m}*${W.toFixed(3)})`;f.style.marginLeft=`calc(${m}*${(-W/2).toFixed(3)})`;
+    f.style.transform=`translate3d(calc(${m}*${cx.toFixed(3)}),0,calc(${m}*${cz.toFixed(3)})) rotateY(${a.toFixed(2)}deg)`;
+    f.style.backgroundPosition=`calc(${m}*${(-((((u-0.075)%LBL)+LBL)%LBL)).toFixed(3)}) 0`;bx.appendChild(f);F.push({f,a,k:w>5?0.1:0.45});};
+  for(const g of segs){
+    if(g[0]==='p'){const [,a,cx,cz,w]=g;add(w,cx,cz,a,U0+s);s+=w;}
+    else{const [,a0,cx,cz]=g, d=90/NC, w=arc/NC;
+      for(let i=0;i<NC;i++){const a=a0+d*(i+.5), r=a*Math.PI/180;add(w,cx+LR*Math.sin(r),cz+LR*Math.cos(r),a,U0+s);s+=w;}}
+  }
+  return {el,bx,F,sh:el.querySelector('.sh')};
+}
+// gira la lata th grados y le da luz (desde arriba a la izquierda) y un brillo que pasa por las esquinas
+function girarLata(L,th){
+  L.bx.style.transform=`rotateY(${th.toFixed(2)}deg)`;
+  for(const o of L.F){
+    const A=(o.a+th)*Math.PI/180, c=Math.cos(A);
+    if(c<=0.001){continue;}
+    const dif=Math.max(0,Math.cos(A+0.5)), spec=Math.max(0,Math.cos(A+0.25))**80;
+    o.f.style.setProperty('--d',(0.45-0.45*dif).toFixed(3));o.f.style.setProperty('--s',(o.k*spec).toFixed(3));
+  }
+  if(L.sh){const t=th*Math.PI/180;L.sh.style.transform=`scaleX(${((Math.abs(Math.cos(t))*LW+Math.abs(Math.sin(t))*LD)/LW).toFixed(3)})`;}
+}
+
 /* ---------- la lata vierte sobre el pan ---------- */
 const sec=$('#pan'), stage=$('#stage'), can=$('#can'), bread=$('#bread'), glow=$('#glow');
 const stream=$('#stream'), stream2=$('#stream2'), drops=$('#drops'), puddle=$('#puddle'), soak=$('#soak'), gloss=$('#gloss'), sheen=$('#sheen');
-const holes=$('#holes');
+const holes=$('#holes'), LC=crearLata(can,false); girarLata(LC,0);
 let hs='';for(let i=0;i<46;i++){const x=60+((i*73)%210),y=50+((i*37)%80),r=1.2+(i*13%5)*.7;hs+=`<ellipse cx="${x}" cy="${y}" rx="${r*1.6}" ry="${r}"/>`;}holes.innerHTML=hs;
 // 5 salpicaduras + 2 gotas finales
 let ds='';for(let i=0;i<7;i++)ds+='<ellipse rx="0" ry="0"/>';drops.innerHTML=ds;const D=[...drops.children];
@@ -685,8 +733,8 @@ function layout(){
   const st=stage.getBoundingClientRect().top, tb=$('.stage .txt').getBoundingClientRect().bottom-st+10;
   const hint=$('#hint'); hint.style.top=tb+'px';
   const top=tb+hint.offsetHeight+12, bottomGap=170;                 // hueco abajo para el botón y la barra de pedido
-  const ch=Math.max(120,Math.min(H*0.42,W*0.95,420,(H-bottomGap-top-10)/1.39)), cw=ch*382/796;
-  can.style.height=ch+'px';can.style.width=cw+'px';can.style.left='0px';can.style.top='0px';
+  const ch=Math.max(120,Math.min(H*0.42,W*0.95,420,(H-bottomGap-top-10)/1.39)), cw=ch*76.3/159.5;
+  can.style.setProperty('--mm',(ch/159.5)+'px');
   const bw=Math.min(ch*0.95,W*0.62,340), bh=bw*200/320, k=bw/320;  // pan más grande, bajo la boca de la lata
   const fx=Math.min(Math.max(W*0.6,W/2+cw*0.3),W-bw*0.55);         // dónde acaba la boca de la lata
   const by=H-bh-bottomGap+bh*0.12, bx=fx-150*k;
@@ -702,6 +750,7 @@ function layout(){
   G.pA=pA;G.pB=pB;G.cum=cum;G.N=N;G.tot=acc||1;
   $('#flow').setAttribute('viewBox',`0 0 ${W} ${H}`);
   draw(performance.now());
+  medirViaje();
 }
 // mancha irregular que crece; los lóbulos cambian un poco con el tamaño
 function blob(cx,cy,r,s,ex=1.5){
@@ -771,20 +820,52 @@ function draw(now){
 /* se reproduce sola (unos 5 s) una sola vez, la primera vez que bajas; nunca al subir */
 const DUR=5200; let played=false, start=0, lastY=scrollY, jumpUntil=0;
 document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))jumpUntil=performance.now()+1500;});
-function play(){ if(raf) return; start=performance.now()-cur*DUR; played=true; raf=requestAnimationFrame(tick); }
+function play(){ if(raf) return; start=performance.now()-cur*DUR; played=true; raf=requestAnimationFrame(tick); viaje(); }
 function tick(now){
   cur=clamp((now-start)/DUR); draw(now);
   raf=cur<1?requestAnimationFrame(tick):0;
+  if(!raf) viaje();
 }
 function onScroll(){
+  viaje();
   const y=scrollY, down=y>lastY; lastY=y;
   if(played||!down||performance.now()<jumpUntil) return;
   const r=sec.getBoundingClientRect();
-  if(r.top<innerHeight*0.25&&r.bottom>innerHeight*0.6) play();
+  if(r.top<=1&&r.bottom>innerHeight*0.6) play();   // empieza a verter cuando la lata ha llegado
 }
 // con «reducir movimiento» se muestra la escena ya terminada, sin animar
 if(reduce.matches){cur=1;played=true;}
-const ro=new ResizeObserver(layout);ro.observe(stage);
+/* ---------- la lata de la portada baja con el scroll, dando vueltas, hasta el pan ---------- */
+// mientras bajas, la lata de la portada viaja (girando dos vueltas para enseñar toda la etiqueta)
+// hasta el sitio de la lata de la escena del pan; al llegar se cambia por esa y empieza a verter
+const hero=$('.hero'), himg=$('.canbox img'), via=document.createElement('div');
+via.className='l3';via.id='viaje';via.setAttribute('aria-hidden','true');
+let V=null, VJ=null, vOn=null;
+function medirViaje(){
+  if(!V||!G.ch) return;
+  const r=himg.getBoundingClientRect(), sr=sec.getBoundingClientRect(), h=r.height*1575/1592;
+  VJ={sx:r.left+r.width/2-h*LW/159.5/2, sy:r.top+scrollY+r.height*10/1592, sh:h, T:Math.max(1,sr.top+scrollY), ox:sr.left, oy:sr.top+scrollY};
+  vOn=null;viaje();
+}
+function viaje(){
+  if(!VJ) return;
+  const p=VJ.T-scrollY<=1.5?1:clamp(scrollY/VJ.T), e=p*p*(3-2*p), show=p<1&&!raf;   // mientras vierte, manda la lata de la escena
+  hero.style.setProperty('--sa',(1-clamp(p*4)).toFixed(2));
+  via.style.setProperty('--fa',Math.max(0,1-p*12).toFixed(3));
+  if(show!==vOn){vOn=show;via.style.display=show?'block':'none';can.style.visibility=show?'hidden':'visible';}
+  if(!show) return;
+  const o=pose(cur), ex=VJ.ox+o.px-G.cw, ey=VJ.oy+o.py;           // dónde está la lata de la escena del pan
+  const h=VJ.sh+(G.ch-VJ.sh)*p, x=VJ.sx+(ex-VJ.sx)*p, y=VJ.sy+(ey-VJ.sy)*p;
+  via.style.setProperty('--mm',(h/159.5).toFixed(4)+'px');
+  via.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(o.ang*e).toFixed(2)}deg)`;
+  girarLata(V,-720*e);
+}
+if(!reduce.matches){
+  const im=new Image();
+  im.onload=()=>{document.body.appendChild(via);V=crearLata(via,true);hero.classList.add('viaje');medirViaje();};
+  im.src='img/etiqueta-lata.webp';
+}
+const ro=new ResizeObserver(layout);ro.observe(stage);ro.observe(hero);
 addEventListener('scroll',onScroll,{passive:true});
 layout();
 }
