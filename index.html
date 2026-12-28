@@ -155,13 +155,17 @@ h1,h2,h3{margin:0;font-weight:400}
 
 /* cata */
 .cata{background:var(--lima);color:var(--negro)}
-.notas{display:grid;gap:14px;margin-top:26px;max-width:560px}
-.nota{display:grid;gap:2px;padding:14px 0;border-top:2px solid var(--negro);font-family:"Instrument Serif",serif;font-size:28px;line-height:1.1}
-.nota .bar{grid-column:1/-1;height:10px;border-radius:9px;background:rgba(17,17,17,.12);overflow:hidden}
-.nota .bar i{display:block;height:100%;width:0;background:var(--negro);border-radius:9px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
-.nota small{font:600 16px Archivo,sans-serif;color:#2b2b22}
-.usos{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.usos span{border:2px solid var(--negro);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px}
+.notas,.usos{display:grid;gap:14px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.notas{margin-top:26px}
+.nota{padding:14px 0;border-top:2px solid var(--negro)}
+.nota h3,.mesa{font-family:"Instrument Serif",serif;font-size:28px;line-height:1.1}
+.nota p{margin:6px 0 0;font-weight:500;color:#2b2b22}
+.aromas{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.aromas span{border:2px solid var(--negro);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px}
+.mesa{margin-top:40px}
+.usos{margin-top:10px}
+.usos p{margin:0;color:#2b2b22}
+.catador{margin:32px 0 0;font-size:14px;color:#2b2b22}
 
 /* historia */
 .story{position:relative;background:#000;overflow:hidden}
@@ -369,13 +373,20 @@ footer .links a{min-height:44px;display:inline-flex;align-items:center}
 <section class="cata band" id="cata">
   <div class="wrap">
     <h2 class="h2">Un aceite con carácter</h2>
-    <p class="lead">Huele a hierba recién cortada, a hoja de olivo y a aceituna verde. En boca, amargor y un picor que llega poco a poco.</p>
+    <p class="lead">Cornicabra de Osa de la Vega, recogida en verde el 14 de octubre. Así sabe la cosecha 2026.</p>
     <div class="notas" id="notas">
-      <div class="nota"><span>Nariz</span><small>hierba recién cortada · hoja de olivo · aceituna verde</small></div>
-      <div class="nota"><span>Boca</span><small>amargor y picor progresivo</small></div>
-      <div class="nota"><span>Variedad</span><small>Cornicabra, la de Castilla-La Mancha</small></div>
+      <div class="nota"><h3>Nariz</h3><p>Frutado verde intenso de aceituna temprana. Hierba recién cortada y almendra verde, con fondo de tomatera.</p></div>
+      <div class="nota"><h3>Boca</h3><p>Entrada dulce que da paso a un amargo franco y a un picante que crece en garganta.</p></div>
+      <div class="nota"><h3>Final</h3><p>Largo, limpio y con carácter. Las notas verdes y ese picante se quedan mucho tiempo en boca.</p></div>
     </div>
-    <div class="usos"><span>Pan mojado</span><span>Tomate y sal</span><span>Ensalada</span><span>Pisto</span><span>Tostada del desayuno</span><span>Siempre en crudo al final</span></div>
+    <div class="aromas"><span>Hierba recién cortada</span><span>Almendra verde</span><span>Tomatera</span><span>Manzana verde</span></div>
+    <h3 class="mesa">En la mesa</h3>
+    <div class="usos">
+      <p><b>Con pan.</b> Tostado, con tomate y sal. Es donde mejor se entiende.</p>
+      <p><b>En crudo.</b> Ensaladas, verduras asadas, legumbres y gazpacho.</p>
+      <p><b>Para acabar.</b> Carnes y pescados a la brasa, un hilo al final.</p>
+    </div>
+    <p class="catador">Cata realizada por La Condená junto con Begoña González Pastor, de Olivares de Altomira, con titulación en cata. Lote MQP26-18.</p>
   </div>
 </section>
 
