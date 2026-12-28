@@ -572,13 +572,17 @@ render();
 const API='https://api.web3forms.com/submit', KEY='07716dee-b47e-43a9-a186-f24e2559e368';
 /* copia del pedido para Airtable (automatización «Pedidos web → Clientes y Pedidos») */
 const AIRTABLE='https://hooks.airtable.com/workflows/v1/genericWebhook/app7Vn3OXpa3ogYCY/wfleMUKnNsMWwhcoH/wtrNrHvvVndy5wv3X';
+/* Google Analytics: medimos el embudo de pedido. gtag solo envía datos si la persona aceptó las cookies de análisis
+   (si no, cookies.js no carga Google Analytics y los eventos se quedan sin enviar). Nunca se mandan datos personales. */
+function gaItems(){const I=[];if(q.pack)I.push({item_id:'pack3',item_name:'Pack de 3 latas 500 ml',price:P.pack,quantity:q.pack});if(q.lata)I.push({item_id:'lata500',item_name:'Lata 500 ml',price:P.lata,quantity:q.lata});return I;}
+function gaEvento(n,o){try{if(typeof gtag==='function')gtag('event',n,Object.assign({currency:'EUR',value:lineas().reduce((a,l)=>a+l[1],0),items:gaItems()},o||{}));}catch(e){}}
 const sheet=$('#sheet'), F=['nom','tel','mail','dir','cp','loc','prov','not']; let pend={};
 const val=k=>$('#d-'+k).value.trim();
 try{const sv=JSON.parse(localStorage.getItem('lc-datos')||'{}');F.forEach(k=>{if(sv[k]&&k!=='not')$('#d-'+k).value=sv[k]})}catch(e){}
 function lineas(){const L=[];if(q.pack)L.push([q.pack+' × pack de 3 latas',q.pack*P.pack]);if(q.lata)L.push([q.lata+' × lata de 500 ml',q.lata*P.lata]);return L;}
 function envioUI(){const e=conEnvio();$('#env-opt').hidden=false;$('#d-env').checked=q.env;$('#envio-f').hidden=!e;$('#sin-envio').hidden=e;$('#sin-envio').textContent=msgSinEnvio();}
 function abrir(){
-  envioUI();
+  envioUI(); gaEvento('begin_checkout');
   $('#fdat').hidden=false; $('#rev').hidden=true; $('#ok').hidden=true; $('#st1').className='on'; $('#st2').className=''; $('#st3').className='';
   $('#ferr').textContent=''; sheet.classList.add('on'); document.body.style.overflow='hidden';
   setTimeout(()=>$('#d-nom').focus(),50);
@@ -651,6 +655,7 @@ $('#send').addEventListener('click',async()=>{
         nombre:val('nom'), telefono:val('tel'), correo:val('mail'), direccion:dir, nota,
         total:eur(tot), latas:String(q.lata), packs:String(q.pack), envio:envio?'si':'no'})}).catch(()=>{});
     }catch(e){}
+    gaEvento('purchase',{transaction_id:id,con_envio:envio?'si':'no'});
     $('#okid').textContent=id; $('#rev').hidden=true; $('#ok').hidden=false;
     $('#st2').className=''; $('#st3').className='on';
   }catch(err){
