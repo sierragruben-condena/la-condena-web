@@ -583,6 +583,8 @@ render();
 const API='https://api.web3forms.com/submit', KEY='07716dee-b47e-43a9-a186-f24e2559e368';
 /* copia del pedido para Airtable (automatización «Pedidos web → Clientes y Pedidos») */
 const AIRTABLE='https://hooks.airtable.com/workflows/v1/genericWebhook/app7Vn3OXpa3ogYCY/wfleMUKnNsMWwhcoH/wtrNrHvvVndy5wv3X';
+/* segunda copia, para la app de gestión propia (en pruebas). Airtable sigue siendo el registro principal. */
+const GESTION='https://gestion.aceitelacondena.workers.dev/web/pedido';
 /* Google Analytics: medimos el embudo de pedido. gtag solo envía datos si la persona aceptó las cookies de análisis
    (si no, cookies.js no carga Google Analytics y los eventos se quedan sin enviar). Nunca se mandan datos personales. */
 function gaItems(){const I=[];if(q.pack)I.push({item_id:'pack3',item_name:'Pack de 3 latas 500 ml',price:P.pack,quantity:q.pack});if(q.lata)I.push({item_id:'lata500',item_name:'Lata 500 ml',price:P.lata,quantity:q.lata});return I;}
@@ -661,10 +663,11 @@ $('#send').addEventListener('click',async()=>{
     try{
       const dir=envio?val('dir')+'\n'+val('cp')+' '+val('loc')+' ('+val('prov')+')':'Sin envío: contactar para acordar la entrega';
       const nota='Pedido web '+id+' · Total '+masEnv(eur(tot),envio)+(val('not')?'\nNotas del cliente: '+val('not'):'');
-      fetch(AIRTABLE,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({
+      const copia=new URLSearchParams({
         pedido:id, fecha:d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),
         nombre:val('nom'), telefono:val('tel'), correo:val('mail'), direccion:dir, nota,
-        total:eur(tot), latas:String(q.lata), packs:String(q.pack), envio:envio?'si':'no'})}).catch(()=>{});
+        total:eur(tot), latas:String(q.lata), packs:String(q.pack), envio:envio?'si':'no'});
+      for(const u of [AIRTABLE,GESTION]) fetch(u,{method:'POST',mode:'no-cors',keepalive:true,body:copia}).catch(()=>{});
     }catch(e){}
     gaEvento('purchase',{transaction_id:id,con_envio:envio?'si':'no'});
     $('#okid').textContent=id; $('#rev').hidden=true; $('#ok').hidden=false;
